@@ -42,7 +42,7 @@ export const ToolsMenu = () => {
                 <DropdownMenuTrigger asChild>
                     <Button
                         size={selectedMCP.length > 0 ? 'sm' : 'icon'}
-                        tooltip={isToolsAvailable ? 'Tools' : 'Only available with BYOK'}
+                        tooltip={isToolsAvailable ? 'ابزارها' : 'فقط با کلید API شخصی در دسترس است'}
                         variant={isOpen ? 'secondary' : 'ghost'}
                         className="gap-2"
                         rounded="full"
@@ -89,7 +89,7 @@ export const ToolsMenu = () => {
                                 strokeWidth={2}
                                 className="text-muted-foreground"
                             />
-                            <p className="text-muted-foreground text-sm">No tools found</p>
+                            <p className="text-muted-foreground text-sm">ابزاری یافت نشد</p>
                             <Button
                                 rounded="full"
                                 variant="bordered"
@@ -104,7 +104,7 @@ export const ToolsMenu = () => {
                                     strokeWidth={2}
                                     className="text-muted-foreground"
                                 />
-                                Add Tool
+                                افزودن ابزار
                             </Button>
                         </div>
                     )}

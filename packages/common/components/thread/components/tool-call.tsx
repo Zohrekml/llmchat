@@ -22,7 +22,7 @@ export const ToolCallStep = memo(({ toolCall }: ToolCallProps) => {
                     <ToolIcon />
                     <Badge>{toolCall.toolName}</Badge>
                 </div>
-                <div className="pr-2">
+                <div className="pe-2">
                     <IconCaretDownFilled
                         size={14}
                         strokeWidth={2}

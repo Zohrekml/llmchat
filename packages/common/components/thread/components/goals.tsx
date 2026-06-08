@@ -63,7 +63,7 @@ const ToolStep = memo(({ toolCall, toolResult }: ToolStepProps) => (
             <div className="bg-border/50 min-h-full w-[1px] flex-1" />
         </div>
         <div className="flex w-full flex-1 flex-col gap-2 overflow-hidden pb-2">
-            <p className="text-sm">Using the following tool</p>
+            <p className="text-sm">در حال استفاده از ابزار زیر</p>
             {toolCall && <ToolCallStep toolCall={toolCall} />}
             {toolResult && <ToolResultStep toolResult={toolResult} />}
         </div>

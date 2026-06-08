@@ -34,7 +34,7 @@ export const ChatInput = ({
 
     const { threadId: currentThreadId } = useParams();
     const { editor } = useChatEditor({
-        placeholder: isFollowUp ? 'Ask follow up' : 'Ask anything',
+        placeholder: isFollowUp ? 'سؤال تکمیلی بپرسید' : 'هر چیزی بپرسید',
         onInit: ({ editor }) => {
             if (typeof window !== 'undefined' && !isFollowUp && !isSignedIn) {
                 const draftMessage = window.localStorage.getItem('draft-message');
@@ -163,8 +163,8 @@ export const ChatInput = ({
                                                 {/* <ToolsMenu /> */}
                                                 <ImageUpload
                                                     id="image-attachment"
-                                                    label="Image"
-                                                    tooltip="Image Attachment"
+                                                    label="تصویر"
+                                                    tooltip="پیوست تصویر"
                                                     showIcon={true}
                                                     handleImageUpload={handleImageUpload}
                                                 />
@@ -190,7 +190,7 @@ export const ChatInput = ({
                                     exit={{ opacity: 0 }}
                                     transition={{ duration: 0.15 }}
                                 >
-                                    <div className="animate-pulse">Loading editor...</div>
+                                    <div className="animate-pulse">در حال بارگذاری ویرایشگر...</div>
                                 </motion.div>
                             )}
                         </motion.div>
@@ -269,11 +269,11 @@ const AnimatedTitles = ({ titles = [] }: AnimatedTitlesProps) => {
             const hour = new Date().getHours();
 
             if (hour >= 5 && hour < 12) {
-                return 'Good morning';
+                return 'صبح بخیر';
             } else if (hour >= 12 && hour < 18) {
-                return 'Good afternoon';
+                return 'ظهر بخیر';
             } else {
-                return 'Good evening';
+                return 'عصر بخیر';
             }
         };
 

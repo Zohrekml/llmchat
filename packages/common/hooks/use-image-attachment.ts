@@ -46,8 +46,8 @@ export const useImageAttachment = () => {
         const fileTypes = ['image/jpeg', 'image/png', 'image/gif'];
         if (file && !fileTypes.includes(file?.type)) {
             toast({
-                title: 'Invalid format',
-                description: 'Please select a valid image (JPEG, PNG, GIF).',
+                title: 'فرمت نامعتبر',
+                description: 'لطفاً یک تصویر معتبر (JPEG، PNG یا GIF) انتخاب کنید.',
                 variant: 'destructive',
             });
             return;
@@ -56,8 +56,8 @@ export const useImageAttachment = () => {
         const MAX_FILE_SIZE = 3 * 1024 * 1024; // 3MB in bytes
         if (file && file.size > MAX_FILE_SIZE) {
             toast({
-                title: 'File too large',
-                description: 'Image size should be less than 3MB.',
+                title: 'حجم فایل زیاد است',
+                description: 'حجم تصویر باید کمتر از ۳ مگابایت باشد.',
                 variant: 'destructive',
             });
             return;

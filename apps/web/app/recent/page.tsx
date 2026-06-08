@@ -47,7 +47,7 @@ export default function ThreadsPage() {
         if (editingId) {
             updateThread({
                 id: editingId,
-                title: title?.trim() || 'Untitled',
+                title: title?.trim() || 'بدون عنوان',
             });
             setEditingId(null);
         }
@@ -57,7 +57,7 @@ export default function ThreadsPage() {
         if (e.key === 'Enter' && editingId) {
             updateThread({
                 id: editingId,
-                title: title?.trim() || 'Untitled',
+                title: title?.trim() || 'بدون عنوان',
             });
             setEditingId(null);
         }
@@ -77,11 +77,11 @@ export default function ThreadsPage() {
         <div className="flex w-full flex-col gap-2">
             <div className="mx-auto flex w-full max-w-2xl flex-col items-start gap-2 pt-16">
                 <h3 className="font-clash text-brand text-2xl font-semibold tracking-wide">
-                    Chat History
+                    تاریخچه گفتگوها
                 </h3>
                 <Command className="bg-secondary !max-h-auto w-full">
                     <CommandInput
-                        placeholder="Search"
+                        placeholder="جستجو"
                         className="bg-tertiary h-8 w-full rounded-sm"
                     />
 
@@ -141,14 +141,14 @@ export default function ThreadsPage() {
                                                             )
                                                         }
                                                     >
-                                                        Rename
+                                                        تغییر نام
                                                     </DropdownMenuItem>
                                                     <DropdownMenuItem
                                                         onClick={(e: any) =>
                                                             handleDeleteThread(thread.id, e)
                                                         }
                                                     >
-                                                        Delete Thread
+                                                        حذف گفتگو
                                                     </DropdownMenuItem>
                                                 </DropdownMenuContent>
                                             </DropdownMenu>
@@ -160,15 +160,15 @@ export default function ThreadsPage() {
                             <div className="border-hard mt-2 flex w-full flex-col items-center justify-center gap-4 rounded-md border border-dashed p-4">
                                 <div className="flex flex-col items-center gap-0">
                                     <p className="text-muted-foreground text-sm">
-                                        No threads found
+                                        گفتگویی یافت نشد
                                     </p>
                                     <p className="text-muted-foreground/70 mt-1 text-xs">
-                                        Start a new conversation to create a thread
+                                        برای ساخت یک گفتگو، یک مکالمه جدید را شروع کنید
                                     </p>
                                 </div>
                                 <Button variant="default" size="sm" onClick={() => push('/chat')}>
                                     <IconPlus size={14} strokeWidth="2" />
-                                    New Thread
+                                    گفتگوی جدید
                                 </Button>
                             </div>
                         )}

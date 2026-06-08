@@ -1,106 +1,106 @@
 export const termsMdx = `
-### Terms and Conditions
+### قوانین و مقررات
 --------------------------------
 
-Last Updated: August 10, 2024
+آخرین به‌روزرسانی: ۱۰ اوت ۲۰۲۴
 
-Welcome to llmchat.co! These Terms and Conditions ("Terms") govern your use of the llmchat.co website and services (the "Service"). By accessing or using our Service, you agree to be bound by these Terms. If you do not agree with any part of these Terms, you must not use the Service.
+به llmchat.co خوش آمدید! این قوانین و مقررات ("قوانین") استفاده شما از وب‌سایت و خدمات llmchat.co ("سرویس") را تنظیم می‌کنند. با دسترسی یا استفاده از سرویس ما، شما موافقت می‌کنید که به این قوانین پایبند باشید. اگر با هر بخشی از این قوانین موافق نیستید، نباید از سرویس استفاده کنید.
 
-### 1. Acceptance of Terms
+### ۱. پذیرش قوانین
 
-By using the Service, you agree to comply with and be legally bound by these Terms, whether you are a registered user or not. If you do not agree to these Terms, you must not use the Service.
+با استفاده از سرویس، شما موافقت می‌کنید که از این قوانین پیروی کرده و از نظر قانونی به آن‌ها متعهد باشید، چه کاربر ثبت‌نام‌شده باشید چه نباشید. اگر با این قوانین موافق نیستید، نباید از سرویس استفاده کنید.
 
-### 2. Definitions
+### ۲. تعاریف
 
-- "Service" refers to the llmchat.co platform, including all related software, applications, and services provided by llmchat.co.
-- "User" refers to any individual or entity that accesses or uses the Service.
-- "Content" refers to any text, images, code, or other data uploaded, posted, or otherwise made available through the Service.
+- "سرویس" به پلتفرم llmchat.co، شامل تمام نرم‌افزارها، برنامه‌ها و خدمات مرتبط ارائه‌شده توسط llmchat.co اشاره دارد.
+- "کاربر" به هر شخص یا نهادی اشاره دارد که به سرویس دسترسی پیدا کرده یا از آن استفاده می‌کند.
+- "محتوا" به هر متن، تصویر، کد یا داده دیگری اشاره دارد که از طریق سرویس بارگذاری، منتشر یا در دسترس قرار داده می‌شود.
 
-### 3. Age Requirements
+### ۳. الزامات سنی
 
-You must be at least 13 years of age to use the Service. If you are under 18 years of age, you must have the consent of a parent or legal guardian to use the Service. By using the Service, you represent and warrant that you meet these age requirements. We reserve the right to request proof of age at any time, and to suspend or terminate your access to the Service if we have reason to believe you do not meet the minimum age requirements.
+برای استفاده از سرویس باید حداقل ۱۳ سال سن داشته باشید. اگر زیر ۱۸ سال سن دارید، باید رضایت والدین یا سرپرست قانونی خود را برای استفاده از سرویس داشته باشید. با استفاده از سرویس، شما تأیید و تضمین می‌کنید که این الزامات سنی را دارا هستید. ما این حق را برای خود محفوظ می‌داریم که در هر زمان مدرک سن را درخواست کنیم و در صورتی که دلیلی برای باور به عدم رعایت حداقل سن داشته باشیم، دسترسی شما به سرویس را معلق یا لغو کنیم.
 
-### 4. Privacy and Data Storage
+### ۴. حریم خصوصی و ذخیره‌سازی داده
 
-At llmchat.co, we prioritize your privacy. We do not store your chat history on our servers. All chat history is stored locally on your device, and we do not have access to your personal conversations. By using the Service, you agree to this local storage and understand that you are responsible for securing your own data.
+در llmchat.co، حریم خصوصی شما اولویت ماست. ما تاریخچه گفتگوهای شما را روی سرورهای خود ذخیره نمی‌کنیم. تمام تاریخچه گفتگوها به‌صورت محلی روی دستگاه شما ذخیره می‌شود و ما به مکالمات شخصی شما دسترسی نداریم. با استفاده از سرویس، شما با این ذخیره‌سازی محلی موافقت کرده و درک می‌کنید که مسئولیت ایمن نگه‌داشتن داده‌های خود بر عهده خودتان است.
 
-### 5. User Authorization and Login
+### ۵. مجوز کاربر و ورود به حساب
 
-Users are only required to log in to authorize themselves if they wish to access certain freely available usage on a daily basis. This authorization helps us manage fair usage and prevent abuse of the free features. Your login information will be used solely for authentication and access management.
+کاربران تنها در صورتی که بخواهند از امکانات رایگان روزانه استفاده کنند، نیاز به ورود به حساب برای احراز هویت دارند. این احراز هویت به ما کمک می‌کند مصرف منصفانه را مدیریت کرده و از سوءاستفاده از امکانات رایگان جلوگیری کنیم. اطلاعات ورود شما تنها برای احراز هویت و مدیریت دسترسی استفاده خواهد شد.
 
-### 6. Use of the Service
+### ۶. استفاده از سرویس
 
-You agree to use the Service only for lawful purposes and in a manner that does not infringe the rights of, or restrict or inhibit the use and enjoyment of the Service by, any third party. Prohibited activities include, but are not limited to:
+شما موافقت می‌کنید که از سرویس تنها برای اهداف قانونی و به شیوه‌ای استفاده کنید که حقوق اشخاص ثالث را نقض نکرده و استفاده و بهره‌مندی آن‌ها از سرویس را محدود یا مختل نکند. فعالیت‌های ممنوعه شامل موارد زیر هستند، اما محدود به آن‌ها نیستند:
 
-- Engaging in illegal activities or using the Service to transmit or store illegal content.
-- Violating any applicable laws or regulations.
-- Interfering with or disrupting the integrity or performance of the Service.
-- Using the Service for any harmful, threatening, abusive, harassing, defamatory, or otherwise objectionable purpose.
-- Attempting to gain unauthorized access to servers or networks connected to the Service.
-- Transmitting viruses, malware, or other malicious code.
-- Collecting or harvesting personal data about other users.
-- Using the Service to generate or share content that infringes on intellectual property or privacy rights of others.
+- انجام فعالیت‌های غیرقانونی یا استفاده از سرویس برای انتقال یا ذخیره محتوای غیرقانونی.
+- نقض هرگونه قانون یا مقررات قابل اجرا.
+- مداخله یا اختلال در یکپارچگی یا عملکرد سرویس.
+- استفاده از سرویس برای هر هدف مضر، تهدیدآمیز، توهین‌آمیز، آزاردهنده، افترا‌آمیز یا به‌هر‌نحو نامناسب.
+- تلاش برای دسترسی غیرمجاز به سرورها یا شبکه‌های متصل به سرویس.
+- انتقال ویروس‌ها، بدافزار یا سایر کدهای مخرب.
+- جمع‌آوری یا برداشت داده‌های شخصی سایر کاربران.
+- استفاده از سرویس برای تولید یا اشتراک‌گذاری محتوایی که حقوق مالکیت معنوی یا حریم خصوصی دیگران را نقض می‌کند.
 
-### 7. AI Outputs and No Professional Advice
+### ۷. خروجی‌های هوش مصنوعی و عدم ارائه مشاوره تخصصی
 
-The outputs from llmchat.co are generated using large language models. These outputs might not always be accurate, complete, or up-to-date. You acknowledge that all outputs and responses are provided on an "as is" basis. The Service is not a substitute for professional advice (legal, medical, financial, or otherwise). Always seek the guidance of qualified professionals before making decisions based on the outputs generated by the Service.
+خروجی‌های llmchat.co با استفاده از مدل‌های زبانی بزرگ تولید می‌شوند. این خروجی‌ها همیشه دقیق، کامل یا به‌روز نیستند. شما می‌پذیرید که تمام خروجی‌ها و پاسخ‌ها به‌صورت "همان‌گونه که هست" ارائه می‌شوند. این سرویس جایگزینی برای مشاوره تخصصی (حقوقی، پزشکی، مالی یا غیره) نیست. همیشه پیش از تصمیم‌گیری بر اساس خروجی‌های تولیدشده توسط سرویس، از راهنمایی متخصصان واجد شرایط بهره ببرید.
 
-### 8. Intellectual Property
+### ۸. مالکیت معنوی
 
-- Ownership: llmchat.co and its licensors own all rights, title, and interest in and to the Service, including any underlying software, technology, and content (excluding User Content).
-- User Content License: By submitting or transmitting any content ("User Content") to the Service, you grant llmchat.co a non-exclusive, worldwide, royalty-free license to store, display, process, and use your User Content in connection with providing and improving the Service.
-- Trademarks: All trademarks, service marks, logos, and trade names belonging to llmchat.co are trademarks of llmchat.co.
+- مالکیت: llmchat.co و دارندگان مجوز آن، صاحب تمام حقوق، عناوین و منافع مرتبط با سرویس، شامل هرگونه نرم‌افزار، فناوری و محتوای زیربنایی (به‌جز محتوای کاربر) هستند.
+- مجوز محتوای کاربر: با ارسال یا انتقال هر محتوایی ("محتوای کاربر") به سرویس، شما به llmchat.co مجوزی غیرانحصاری، جهانی و بدون حق امتیاز برای ذخیره، نمایش، پردازش و استفاده از محتوای کاربر در راستای ارائه و بهبود سرویس اعطا می‌کنید.
+- علائم تجاری: تمام علائم تجاری، علائم خدماتی، آرم‌ها و نام‌های تجاری متعلق به llmchat.co، علائم تجاری llmchat.co محسوب می‌شوند.
 
-### 9. Termination
+### ۹. خاتمه دسترسی
 
-We reserve the right to terminate or suspend your account and access to the Service at our sole discretion, without notice, for conduct that we believe violates these Terms or is harmful to other users or the Service.
+ما این حق را برای خود محفوظ می‌داریم که به صلاحدید خود و بدون اطلاع قبلی، حساب و دسترسی شما به سرویس را به دلیل رفتاری که معتقدیم این قوانین را نقض می‌کند یا برای سایر کاربران یا سرویس مضر است، خاتمه دهیم یا معلق کنیم.
 
-### 10. Warranties and Disclaimers
+### ۱۰. ضمانت‌ها و سلب مسئولیت‌ها
 
-The Service is provided "as is" and "as available" without any warranties of any kind, whether express or implied. We do not warrant that the Service will be uninterrupted, secure, or free of errors or viruses. Since your data is stored locally, we are not responsible for data loss or corruption. We do not guarantee the accuracy, completeness, or timeliness of any information provided through the Service.
+سرویس به‌صورت "همان‌گونه که هست" و "همان‌گونه که در دسترس است" بدون هیچ‌گونه ضمانت صریح یا ضمنی ارائه می‌شود. ما تضمین نمی‌کنیم که سرویس بدون وقفه، امن یا عاری از خطا و ویروس باشد. از آنجا که داده‌های شما به‌صورت محلی ذخیره می‌شوند، ما مسئولیتی در قبال از‌دست‌رفتن یا خرابی داده نداریم. ما دقت، کامل بودن یا به‌روز بودن هیچ اطلاعاتی که از طریق سرویس ارائه می‌شود را تضمین نمی‌کنیم.
 
-### 11. Limitation of Liability
+### ۱۱. محدودیت مسئولیت
 
-In no event shall llmchat.co, its affiliates, or its licensors be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, or any loss of data, use, goodwill, or other intangible losses, resulting from:
+llmchat.co، شرکای وابسته یا دارندگان مجوز آن در هیچ شرایطی مسئول هیچ‌گونه خسارت غیرمستقیم، تصادفی، خاص، تبعی یا تنبیهی، یا از‌دست‌رفتن سود یا درآمد، به‌صورت مستقیم یا غیرمستقیم، یا از‌دست‌رفتن داده، استفاده، اعتبار یا سایر زیان‌های نامشهود ناشی از موارد زیر نخواهند بود:
 
-- Your use or inability to use the Service.
-- Any unauthorized access to or use of our servers.
-- Any bugs, viruses, or other harmful code.
+- استفاده یا عدم توانایی شما در استفاده از سرویس.
+- هرگونه دسترسی یا استفاده غیرمجاز از سرورهای ما.
+- هرگونه باگ، ویروس یا کد مخرب دیگر.
 
-In no event will llmchat.co's total liability exceed one hundred US dollars (USD $100).
+در هیچ شرایطی مسئولیت کلی llmchat.co از صد دلار آمریکا (۱۰۰ دلار) فراتر نخواهد رفت.
 
-### 12. Indemnification
+### ۱۲. جبران خسارت
 
-You agree to indemnify, defend, and hold harmless llmchat.co, its affiliates, and its licensors from and against any and all claims, damages, losses, liabilities, costs, and expenses arising from or related to your use of the Service or any violation of these Terms.
+شما موافقت می‌کنید llmchat.co، شرکای وابسته و دارندگان مجوز آن را در برابر هرگونه ادعا، خسارت، زیان، مسئولیت، هزینه و مخارج ناشی از یا مرتبط با استفاده شما از سرویس یا نقض این قوانین، مصون نگه دارید و از آن‌ها دفاع کنید.
 
-### 13. Third-Party Services
+### ۱۳. خدمات شخص ثالث
 
-The Service may integrate or link to third-party services or content. We do not endorse or assume responsibility for such third-party services. Your interactions with these third-party services are governed by their own terms and policies.
+سرویس ممکن است با خدمات یا محتوای شخص ثالث یکپارچه شود یا به آن‌ها پیوند دهد. ما این خدمات شخص ثالث را تأیید نمی‌کنیم و مسئولیتی در قبال آن‌ها نمی‌پذیریم. تعاملات شما با این خدمات شخص ثالث تابع قوانین و سیاست‌های مخصوص به خودشان است.
 
-### 14. Changes to the Service
+### ۱۴. تغییرات در سرویس
 
-We reserve the right to modify, suspend, or discontinue the Service (in whole or in part) at any time, with or without notice to you. We will not be liable to you or any third party for any such modifications, suspension, or discontinuation.
+ما این حق را برای خود محفوظ می‌داریم که در هر زمان، با یا بدون اطلاع‌رسانی به شما، سرویس را (به‌طور کامل یا جزئی) تغییر دهیم، معلق کنیم یا متوقف کنیم. ما در قبال شما یا هر شخص ثالثی به دلیل چنین تغییرات، تعلیق یا توقفی مسئولیتی نخواهیم داشت.
 
-### 15. Governing Law
+### ۱۵. قانون حاکم
 
-These Terms shall be governed by and construed in accordance with the laws of Canada. Any disputes arising from or relating to these Terms or the Service shall be resolved in the courts of Quebec, Canada.
+این قوانین تابع قوانین کانادا بوده و بر اساس آن‌ها تفسیر می‌شوند. هرگونه اختلاف ناشی از یا مرتبط با این قوانین یا سرویس، در دادگاه‌های کبک، کانادا حل‌وفصل خواهد شد.
 
-### 16. General Provisions
+### ۱۶. مقررات عمومی
 
-- Severability: If any provision of these Terms is found to be invalid or unenforceable, the remaining provisions will continue in full force and effect.
-- No Waiver: Any failure by us to enforce any right or provision under these Terms does not constitute a waiver of future enforcement of that right or provision.
-- Entire Agreement: These Terms constitute the entire agreement between you and llmchat.co regarding your use of the Service.
-- Assignment: You may not assign or transfer these Terms without our prior written consent. We may freely assign or transfer these Terms.
+- تفکیک‌پذیری: اگر هر بخشی از این قوانین نامعتبر یا غیرقابل‌اجرا تشخیص داده شود، سایر بخش‌ها همچنان به قوت خود باقی خواهند ماند.
+- عدم چشم‌پوشی: عدم اجرای هر حق یا بخشی از این قوانین توسط ما، به‌معنای چشم‌پوشی از اجرای آن حق یا بخش در آینده نیست.
+- توافق کامل: این قوانین، کل توافق میان شما و llmchat.co درباره استفاده شما از سرویس را تشکیل می‌دهند.
+- واگذاری: شما نمی‌توانید این قوانین را بدون رضایت کتبی قبلی ما واگذار یا منتقل کنید. ما می‌توانیم آزادانه این قوانین را واگذار یا منتقل کنیم.
 
-### 17. Changes to Terms
+### ۱۷. تغییرات در قوانین
 
-We reserve the right to modify these Terms at any time. If we make material changes to the Terms, we will notify you by posting a notice on our website prior to the effective date of the changes. Your continued use of the Service after the effective date constitutes your acceptance of the modified Terms.
+ما این حق را برای خود محفوظ می‌داریم که در هر زمان این قوانین را تغییر دهیم. در صورت ایجاد تغییرات اساسی در قوانین، با انتشار اعلانی روی وب‌سایت خود، پیش از تاریخ اجرای تغییرات به شما اطلاع خواهیم داد. ادامه استفاده شما از سرویس پس از تاریخ اجرا، به‌معنای پذیرش قوانین تغییریافته است.
 
-### 18. Contact Information
+### ۱۸. اطلاعات تماس
 
-If you have any questions about these Terms, please contact us at:
+اگر سؤالی درباره این قوانین دارید، می‌توانید با ما تماس بگیرید:
 
 llmchat.co
-Montreal, Canada
+مونترال، کانادا
 contact@llmchat.co
 `;

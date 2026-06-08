@@ -205,7 +205,7 @@ export const MemoizedMdxChunk = memo(({ chunk }: { chunk: string }) => {
 
     return (
         <ErrorBoundary fallback={<ErrorPlaceholder />}>
-            <Suspense fallback={<div>Loading...</div>}>
+            <Suspense fallback={<div>در حال بارگذاری...</div>}>
                 <MDXRemote {...mdx} components={mdxComponents} />
             </Suspense>
         </ErrorBoundary>

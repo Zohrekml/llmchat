@@ -27,31 +27,31 @@ export const IntroDialog = () => {
     const points = [
         {
             icon,
-            text: `**Privacy-focused**: Your chat history never leaves your device.`,
+            text: `**حریم خصوصی**: تاریخچه گفتگوهای شما هرگز از دستگاهتان خارج نمی‌شود.`,
         },
         {
             icon,
-            text: `**Open source**: Fully transparent and modifiable. Easily deploy it yourself.`,
+            text: `**متن‌باز**: کاملاً شفاف و قابل تغییر. به‌راحتی می‌توانید خودتان آن را راه‌اندازی کنید.`,
         },
         {
             icon,
-            text: `**Research-friendly**: Leverage Web Search, Pro Search, and Deep Research features.`,
+            text: `**مناسب پژوهش**: از قابلیت‌های جستجوی وب، جستجوی حرفه‌ای و پژوهش عمیق بهره ببرید.`,
         },
         {
             icon,
-            text: `**Comprehensive model support**: Compatible with all mainstream model providers.`,
+            text: `**پشتیبانی گسترده از مدل‌ها**: سازگار با تمام ارائه‌دهندگان اصلی مدل‌های هوش مصنوعی.`,
         },
         {
             icon,
-            text: `**BYOK (Bring Your Own Key)**: Use your own API key for unlimited chat.`,
+            text: `**کلید API شخصی (BYOK)**: از کلید API خودتان برای گفتگوی نامحدود استفاده کنید.`,
         },
         {
             icon,
-            text: `**MCP Compatibility**: Connect with any MCP servers/tools (coming soon).`,
+            text: `**سازگاری با MCP**: به هر سرور یا ابزار MCP متصل شوید (به‌زودی).`,
         },
         {
             icon,
-            text: `**Usage Tracking**: Monitor your model usage without paying (coming soon).`,
+            text: `**ردیابی مصرف**: بدون پرداخت هزینه، میزان مصرف مدل‌های خود را زیر نظر داشته باشید (به‌زودی).`,
         },
     ];
 
@@ -71,7 +71,7 @@ export const IntroDialog = () => {
             }}
         >
             <DialogContent
-                ariaTitle="Introduction"
+                ariaTitle="معرفی"
                 className="flex max-w-[420px] flex-col gap-0 overflow-hidden p-0"
             >
                 <div className="flex flex-col gap-8 p-5">
@@ -87,12 +87,12 @@ export const IntroDialog = () => {
                             </p>
                         </div>
                         <p className="text-base font-semibold">
-                            Private, Open-Source, and Built for You
+                            خصوصی، متن‌باز و ساخته‌شده برای شما
                         </p>
                     </div>
 
                     <div className="flex flex-col gap-2">
-                        <h3 className="text-sm font-semibold">Key benefits:</h3>
+                        <h3 className="text-sm font-semibold">مزایای کلیدی:</h3>
 
                         <div className="flex flex-col items-start gap-1.5">
                             {points.map((point, index) => (

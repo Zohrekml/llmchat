@@ -123,7 +123,7 @@ export const Sidebar = () => {
     return (
         <div
             className={cn(
-                'relative bottom-0 left-0 top-0 z-[50] flex h-[100dvh] flex-shrink-0 flex-col  py-2 transition-all duration-200',
+                'relative bottom-0 start-0 top-0 z-[50] flex h-[100dvh] flex-shrink-0 flex-col  py-2 transition-all duration-200',
                 isSidebarOpen ? 'top-0 h-full w-[230px]' : 'w-[50px]'
             )}
         >
@@ -150,11 +150,11 @@ export const Sidebar = () => {
                     {isSidebarOpen && (
                         <Button
                             variant="ghost"
-                            tooltip="Close Sidebar"
+                            tooltip="بستن نوار کناری"
                             tooltipSide="right"
                             size="icon-sm"
                             onClick={() => setIsSidebarOpen(prev => !prev)}
-                            className={cn(!isSidebarOpen && 'mx-auto', 'mr-2')}
+                            className={cn(!isSidebarOpen && 'mx-auto', 'me-2')}
                         >
                             <IconArrowBarLeft size={16} strokeWidth={2} />
                         </Button>
@@ -174,12 +174,12 @@ export const Sidebar = () => {
                                 size={isSidebarOpen ? 'sm' : 'icon-sm'}
                                 variant="bordered"
                                 rounded="lg"
-                                tooltip={isSidebarOpen ? undefined : 'New Thread'}
+                                tooltip={isSidebarOpen ? undefined : 'گفتگوی جدید'}
                                 tooltipSide="right"
                                 className={cn(isSidebarOpen && 'relative w-full', 'justify-center')}
                             >
                                 <IconPlus size={16} strokeWidth={2} className={cn(isSidebarOpen)} />
-                                {isSidebarOpen && 'New'}
+                                {isSidebarOpen && 'جدید'}
                             </Button>
                         </Link>
                     ) : (
@@ -187,19 +187,19 @@ export const Sidebar = () => {
                             size={isSidebarOpen ? 'sm' : 'icon-sm'}
                             variant="bordered"
                             rounded="lg"
-                            tooltip={isSidebarOpen ? undefined : 'New Thread'}
+                            tooltip={isSidebarOpen ? undefined : 'گفتگوی جدید'}
                             tooltipSide="right"
                             className={cn(isSidebarOpen && 'relative w-full', 'justify-center')}
                         >
                             <IconPlus size={16} strokeWidth={2} className={cn(isSidebarOpen)} />
-                            {isSidebarOpen && 'New Thread'}
+                            {isSidebarOpen && 'گفتگوی جدید'}
                         </Button>
                     )}
                     <Button
                         size={isSidebarOpen ? 'sm' : 'icon-sm'}
                         variant="bordered"
                         rounded="lg"
-                        tooltip={isSidebarOpen ? undefined : 'Search'}
+                        tooltip={isSidebarOpen ? undefined : 'جستجو'}
                         tooltipSide="right"
                         className={cn(
                             isSidebarOpen && 'relative w-full',
@@ -208,7 +208,7 @@ export const Sidebar = () => {
                         onClick={() => setIsCommandSearchOpen(true)}
                     >
                         <IconSearch size={14} strokeWidth={2} className={cn(isSidebarOpen)} />
-                        {isSidebarOpen && 'Search'}
+                        {isSidebarOpen && 'جستجو'}
                         {isSidebarOpen && <div className="flex-1" />}
                         {isSidebarOpen && (
                             <div className="flex flex-row items-center gap-1">
@@ -268,7 +268,7 @@ export const Sidebar = () => {
                         )}
                     >
                         {renderGroup({
-                            title: 'Pinned',
+                            title: 'سنجاق‌شده',
                             threads: threads
                                 .filter(thread => thread.pinned)
                                 .sort((a, b) => b.pinnedAt.getTime() - a.pinnedAt.getTime()),
@@ -276,17 +276,17 @@ export const Sidebar = () => {
                             renderEmptyState: () => (
                                 <div className="border-hard flex w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed p-2">
                                     <p className="text-muted-foreground text-xs opacity-50">
-                                        No pinned threads
+                                        گفتگوی سنجاق‌شده‌ای وجود ندارد
                                     </p>
                                 </div>
                             ),
                         })}
-                        {renderGroup({ title: 'Today', threads: groupedThreads.today })}
-                        {renderGroup({ title: 'Yesterday', threads: groupedThreads.yesterday })}
-                        {renderGroup({ title: 'Last 7 Days', threads: groupedThreads.last7Days })}
-                        {renderGroup({ title: 'Last 30 Days', threads: groupedThreads.last30Days })}
+                        {renderGroup({ title: 'امروز', threads: groupedThreads.today })}
+                        {renderGroup({ title: 'دیروز', threads: groupedThreads.yesterday })}
+                        {renderGroup({ title: '۷ روز گذشته', threads: groupedThreads.last7Days })}
+                        {renderGroup({ title: '۳۰ روز گذشته', threads: groupedThreads.last30Days })}
                         {renderGroup({
-                            title: 'Previous Months',
+                            title: 'ماه‌های گذشته',
                             threads: groupedThreads.previousMonths,
                         })}
                     </Flex>
@@ -304,7 +304,7 @@ export const Sidebar = () => {
                         <Button
                             variant="ghost"
                             size="icon"
-                            tooltip="Open Sidebar"
+                            tooltip="باز کردن نوار کناری"
                             tooltipSide="right"
                             onClick={() => setIsSidebarOpen(prev => !prev)}
                             className={cn(!isSidebarOpen && 'mx-auto')}
@@ -356,7 +356,7 @@ export const Sidebar = () => {
                             <DropdownMenuContent>
                                 <DropdownMenuItem onClick={() => setIsSettingsOpen(true)}>
                                     <IconSettings size={16} strokeWidth={2} />
-                                    Settings
+                                    تنظیمات
                                 </DropdownMenuItem>
                                 {/* {!isSignedIn && (
                                 <DropdownMenuItem onClick={() => push('/sign-in')}>
@@ -367,13 +367,13 @@ export const Sidebar = () => {
                                 {isSignedIn && (
                                     <DropdownMenuItem onClick={() => openUserProfile()}>
                                         <IconUser size={16} strokeWidth={2} />
-                                        Profile
+                                        پروفایل
                                     </DropdownMenuItem>
                                 )}
                                 {isSignedIn && (
                                     <DropdownMenuItem onClick={() => signOut()}>
                                         <IconLogout size={16} strokeWidth={2} />
-                                        Logout
+                                        خروج
                                     </DropdownMenuItem>
                                 )}
                             </DropdownMenuContent>
@@ -390,10 +390,10 @@ export const Sidebar = () => {
                                 }}
                             >
                                 <IconSettings2 size={14} strokeWidth={2} />
-                                Settings
+                                تنظیمات
                             </Button>
                             <Button size="sm" rounded="lg" onClick={() => push('/sign-in')}>
-                                Log in / Sign up
+                                ورود / ثبت‌نام
                             </Button>
                         </div>
                     )}

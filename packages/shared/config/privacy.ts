@@ -1,51 +1,51 @@
 export const privacyPolicy = `
-### Privacy Policy
+### حریم خصوصی
 
 ---------------------------------
 
-### Data Handling Information
+### اطلاعات مربوط به نحوه برخورد با داده‌ها
 
-#### We Collect
+#### اطلاعاتی که جمع‌آوری می‌کنیم
 
-We collect two types of information:
+ما دو نوع اطلاعات جمع‌آوری می‌کنیم:
 
-1. **User-Provided Information**:
+1. **اطلاعاتی که توسط کاربر ارائه می‌شود**:
 
-   - When you register for an account or use our Service, you may provide us with personal information such as your name, email address, and other contact details.
-   - Specifically, if you wish to use the freely available GPT-4o mini model API calls, you are required to log in via Google or GitHub. This usage is limited to 10 messages a day to ensure fair usage.
-   - All the data related to this is stored locally on your browser.
+   - هنگام ثبت‌نام یا استفاده از سرویس، ممکن است اطلاعات شخصی مانند نام، آدرس ایمیل و سایر اطلاعات تماس را در اختیار ما قرار دهید.
+   - به‌طور مشخص، اگر بخواهید از فراخوانی‌های رایگان مدل GPT-4o mini استفاده کنید، باید از طریق گوگل یا گیت‌هاب وارد شوید. این استفاده برای اطمینان از انصاف در مصرف، به ۱۰ پیام در روز محدود شده است.
+   - تمام داده‌های مرتبط با این موضوع به‌صورت محلی در مرورگر شما ذخیره می‌شوند.
 
-2. **Automatically Collected Information**:
-   - When you access the Service, certain information may be collected automatically. This includes your IP address, browser type, device type, and other technical information.
-   - We may also use cookies and similar tracking technologies to collect data about your interactions with our Service.
+2. **اطلاعاتی که به‌طور خودکار جمع‌آوری می‌شوند**:
+   - هنگام دسترسی به سرویس، برخی اطلاعات به‌طور خودکار جمع‌آوری می‌شوند. این موارد شامل آدرس IP، نوع مرورگر، نوع دستگاه و سایر اطلاعات فنی است.
+   - همچنین ممکن است از کوکی‌ها و فناوری‌های مشابه ردیابی برای جمع‌آوری داده درباره تعاملات شما با سرویس استفاده کنیم.
 
-### How We Handle Your Data
+### نحوه برخورد ما با داده‌های شما
 
-- **Local Storage**: All your data, including API keys, chat history, and messages, are stored locally on your browser using Local Storage and IndexedDB. We do not have a backend server to collect or store your data.
-- **Secure Requests**: When you send a message, your browser directly communicates with the API server using a secure HTTPS connection. There is no middle server, ensuring your data remains private.
-- **Proxy Requests**: For certain models, requests are forwarded through our proxy server without logging or storing any data. The proxy server simply passes your request to the model's server.
-- **No External JavaScript**: We do not run any external JavaScript on our site, ensuring high security and privacy.
-- **Data Deletion**: You can delete all your data, including API keys, configurations, and chat histories, at any time from your browser.
-- **Tracking and Cookies**: We may use tracking and error logging tools to improve our services. Cookies might be used to enhance user experience and functionality.
+- **ذخیره‌سازی محلی**: تمام داده‌های شما، از جمله کلیدهای API، تاریخچه گفتگوها و پیام‌ها، به‌صورت محلی در مرورگرتان با استفاده از Local Storage و IndexedDB ذخیره می‌شوند. ما هیچ سرور پشتیبانی برای جمع‌آوری یا ذخیره داده‌های شما نداریم.
+- **درخواست‌های امن**: هنگام ارسال پیام، مرورگر شما مستقیماً از طریق یک اتصال امن HTTPS با سرور API ارتباط برقرار می‌کند. هیچ سرور واسطی وجود ندارد و این موضوع تضمین می‌کند داده‌های شما خصوصی باقی بمانند.
+- **درخواست‌های پراکسی**: برای برخی مدل‌ها، درخواست‌ها بدون ثبت یا ذخیره هیچ داده‌ای از طریق سرور پراکسی ما ارسال می‌شوند. سرور پراکسی صرفاً درخواست شما را به سرور مدل مورد نظر منتقل می‌کند.
+- **بدون جاوااسکریپت خارجی**: ما هیچ جاوااسکریپت خارجی روی سایت خود اجرا نمی‌کنیم تا امنیت و حریم خصوصی بالایی تضمین شود.
+- **حذف داده‌ها**: شما می‌توانید در هر زمان تمام داده‌های خود از جمله کلیدهای API، تنظیمات و تاریخچه گفتگوها را از مرورگر خود حذف کنید.
+- **ردیابی و کوکی‌ها**: ممکن است از ابزارهای ردیابی و ثبت خطا برای بهبود خدمات خود استفاده کنیم. کوکی‌ها ممکن است برای بهبود تجربه کاربری و قابلیت‌ها استفاده شوند.
 
-### Use of Third-Party Services
+### استفاده از خدمات شخص ثالث
 
-Our Service may use third-party tools and services to assist in analytics, service optimization, or for technical support. These may include:
+سرویس ما ممکن است از ابزارها و خدمات شخص ثالث برای کمک به تحلیل، بهینه‌سازی سرویس یا پشتیبانی فنی استفاده کند. این موارد می‌توانند شامل موارد زیر باشند:
 
-- **PostHog**: Used for analytics to better understand user interactions with our Service.
-- **Sentry**: Used for error logging and monitoring to improve the stability and performance of our Service.
+- **PostHog**: برای تحلیل و درک بهتر تعاملات کاربران با سرویس استفاده می‌شود.
+- **Sentry**: برای ثبت خطا و پایش به‌منظور بهبود پایداری و عملکرد سرویس استفاده می‌شود.
 
-These third-party services have their own Privacy Policies, which we recommend you review.
+این خدمات شخص ثالث سیاست حریم خصوصی مخصوص به خود را دارند که توصیه می‌کنیم آن‌ها را مطالعه کنید.
 
-### Cookies
+### کوکی‌ها
 
-\`llmchat.co\` does not directly use cookies. However, some third-party services we utilize, such as PostHog and Sentry, may use cookies to monitor interactions with our Service. Additionally, cookies are used for authentication purposes. You have the option to either accept or decline these cookies and should refer to your browser settings for managing your preferences.
+\`llmchat.co\` به‌طور مستقیم از کوکی استفاده نمی‌کند. با این حال، برخی خدمات شخص ثالثی که از آن‌ها استفاده می‌کنیم، مانند PostHog و Sentry، ممکن است برای پایش تعاملات با سرویس از کوکی استفاده کنند. همچنین از کوکی‌ها برای اهداف احراز هویت استفاده می‌شود. شما می‌توانید این کوکی‌ها را بپذیرید یا رد کنید و برای مدیریت تنظیمات خود باید به تنظیمات مرورگرتان مراجعه کنید.
 
-### Third-Party Links and Content
+### پیوندها و محتوای شخص ثالث
 
-The Service may contain links to third-party websites. We advise you to review their Privacy Policies, as we have no control over their content or practices. Links, images, and other internet content are suggested by AI and are not our responsibility.
+سرویس ممکن است حاوی پیوندهایی به وب‌سایت‌های شخص ثالث باشد. توصیه می‌کنیم سیاست‌های حریم خصوصی آن‌ها را مطالعه کنید، چرا که ما هیچ کنترلی بر محتوا یا رویه‌های آن‌ها نداریم. پیوندها، تصاویر و سایر محتواهای اینترنتی توسط هوش مصنوعی پیشنهاد می‌شوند و مسئولیتی متوجه ما نیست.
 
-### Contact Us
+### تماس با ما
 
-If you have any questions or concerns about this Privacy Policy, please feel free to contact us at [support@llmchat.co](mailto:support@llmchat.co). We will do our best to respond to your inquiries promptly.
+اگر سؤال یا نگرانی‌ای درباره این سیاست حریم خصوصی دارید، می‌توانید با ما از طریق [support@llmchat.co](mailto:support@llmchat.co) تماس بگیرید. ما تمام تلاش خود را برای پاسخ‌گویی سریع به شما انجام خواهیم داد.
 `;

@@ -47,7 +47,7 @@ export const SpinnerIcon = ({ size = 24, ...props }: { size?: number; className?
             stroke="currentColor"
             {...props}
         >
-            <title>Loading...</title>
+            <title>در حال بارگذاری...</title>
             <g fill="none" fillRule="evenodd" strokeWidth="3">
                 <circle cx="22" cy="22" r="3" strokeWidth={3}>
                     <animate

@@ -42,7 +42,7 @@ export const SourceGrid = ({ sources }: SourceGridProps) => {
                     className="bg-quaternary/60 hover:bg-quaternary flex cursor-pointer flex-col items-start gap-1 rounded-md p-2"
                     onClick={() => {
                         openSideDrawer({
-                            title: 'Sources',
+                            title: 'منابع',
                             badge: sources.length,
                             renderContent: () => <SourceList sources={sources} />,
                         });

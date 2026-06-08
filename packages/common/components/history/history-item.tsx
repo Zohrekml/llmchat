@@ -54,7 +54,7 @@ export const HistoryItem = ({
         setIsEditing(false);
         updateThread({
             id: thread.id,
-            title: title?.trim() || 'Untitled',
+            title: title?.trim() || 'بدون عنوان',
         });
     };
 
@@ -63,13 +63,13 @@ export const HistoryItem = ({
             setIsEditing(false);
             updateThread({
                 id: thread.id,
-                title: title?.trim() || 'Untitled',
+                title: title?.trim() || 'بدون عنوان',
             });
         }
     };
 
     const containerClasses = cn(
-        'gap-2 w-full group w-full relative flex flex-row items-center h-7 py-0.5 pl-2 pr-1 rounded-sm hover:bg-quaternary',
+        'gap-2 w-full group w-full relative flex flex-row items-center h-7 py-0.5 ps-2 pe-1 rounded-sm hover:bg-quaternary',
         isActive || isEditing ? 'bg-tertiary' : ''
     );
 
@@ -92,9 +92,9 @@ export const HistoryItem = ({
             {isEditing ? (
                 <Input
                     variant="ghost"
-                    className="h-5 pl-0 text-xs"
+                    className="h-5 ps-0 text-xs"
                     ref={historyInputRef}
-                    value={title || 'Untitled'}
+                    value={title || 'بدون عنوان'}
                     onChange={handleInputChange}
                     onKeyDown={handleInputKeyDown}
                     onBlur={handleInputBlur}
@@ -122,7 +122,7 @@ export const HistoryItem = ({
                     <Button
                         variant="ghost"
                         size="icon-xs"
-                        className="bg-quaternary invisible absolute right-1 shrink-0 group-hover:visible group-hover:w-6"
+                        className="bg-quaternary invisible absolute end-1 shrink-0 group-hover:visible group-hover:w-6"
                         onClick={e => {
                             e.stopPropagation();
                             setOpenOptions(!openOptions);
@@ -142,7 +142,7 @@ export const HistoryItem = ({
                             handleEditClick();
                         }}
                     >
-                        Rename
+                        تغییر نام
                     </DropdownMenuItem>
                     <DropdownMenuItem
                         onClick={e => {
@@ -150,15 +150,15 @@ export const HistoryItem = ({
                             handleDeleteConfirm();
                         }}
                     >
-                        Delete Chat
+                        حذف گفتگو
                     </DropdownMenuItem>
                     {isPinned ? (
                         <DropdownMenuItem onClick={() => unpinThread(thread.id)}>
-                            Unpin
+                            برداشتن سنجاق
                         </DropdownMenuItem>
                     ) : (
                         <DropdownMenuItem onClick={() => pinThread(thread.id)}>
-                            Pin
+                            سنجاق کردن
                         </DropdownMenuItem>
                     )}
                 </DropdownMenuContent>

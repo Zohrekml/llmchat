@@ -36,15 +36,15 @@ export const QuestionPrompt = ({ threadItem }: { threadItem: ThreadItem }) => {
                 className="flex flex-col gap-2"
             >
                 {options.map((option, index) => (
-                    <div key={index} className="flex items-center space-x-2">
+                    <div key={index} className="flex items-center gap-2">
                         <RadioGroupItem value={option} id={`option-${index}`} />
                         <p className="text-sm">{option}</p>
                     </div>
                 ))}
 
-                <div className="flex items-center space-x-2">
+                <div className="flex items-center gap-2">
                     <RadioGroupItem value="custom" id="option-custom" />
-                    <p className="text-sm">Custom option</p>
+                    <p className="text-sm">گزینه دلخواه</p>
                 </div>
             </RadioGroup>
         );
@@ -56,7 +56,7 @@ export const QuestionPrompt = ({ threadItem }: { threadItem: ThreadItem }) => {
                 {options.map((option, index) => (
                     <div
                         key={index}
-                        className="border-border flex items-center space-x-2 rounded-full border px-3 py-1.5"
+                        className="border-border flex items-center gap-2 rounded-full border px-3 py-1.5"
                         onClick={() => {
                             if (selectedOptions.includes(option)) {
                                 setSelectedOptions(selectedOptions.filter(o => o !== option));
@@ -85,7 +85,7 @@ export const QuestionPrompt = ({ threadItem }: { threadItem: ThreadItem }) => {
         return (
             <div className="border-border bg-background mt-2 flex w-full flex-col items-start gap-4 rounded-lg border p-4">
                 <span className="flex flex-row items-center gap-1 text-xs font-medium text-yellow-700">
-                    <IconCheck size={14} strokeWidth={2} /> Submitted
+                    <IconCheck size={14} strokeWidth={2} /> ارسال شد
                 </span>
                 <div className="flex flex-col">
                     <p className="text-base">
@@ -104,7 +104,7 @@ export const QuestionPrompt = ({ threadItem }: { threadItem: ThreadItem }) => {
         <div className="border-border bg-background mt-2 flex w-full flex-col items-start gap-4 rounded-lg border p-4">
             <div className="flex flex-row items-center gap-1">
                 <IconQuestionMark size={16} strokeWidth={2} className="text-brand" />
-                <p className="text-sm text-yellow-700">Follow-up Question</p>
+                <p className="text-sm text-yellow-700">سؤال تکمیلی</p>
             </div>
 
             <p className="text-base">{question}</p>
@@ -115,7 +115,7 @@ export const QuestionPrompt = ({ threadItem }: { threadItem: ThreadItem }) => {
                 <Textarea
                     value={customOption}
                     onChange={e => setCustomOption(e.target.value)}
-                    placeholder="Add your response here..."
+                    placeholder="پاسخ خود را اینجا بنویسید..."
                     className="!border-border h-[100px] w-full rounded-lg !border px-3 py-2"
                 />
             </div>
@@ -135,7 +135,7 @@ export const QuestionPrompt = ({ threadItem }: { threadItem: ThreadItem }) => {
                     }
 
                     const query = originalQuery
-                        ? `${originalQuery}\n\nAdditional context: ${clarifyingResponse}`
+                        ? `${originalQuery}\n\nاطلاعات تکمیلی: ${clarifyingResponse}`
                         : clarifyingResponse;
 
                     const formData = new FormData();
@@ -160,7 +160,7 @@ export const QuestionPrompt = ({ threadItem }: { threadItem: ThreadItem }) => {
                     }, 1000);
                 }}
             >
-                Submit
+                ارسال
             </Button>
         </div>
     );

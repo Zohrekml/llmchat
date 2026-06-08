@@ -165,14 +165,14 @@ export const StepRenderer = ({ step }: StepRendererType) => {
                     <StepStatus status={step.status} />
                 </div>
                 <motion.div
-                    className="border-border min-h-full w-[1px] flex-1 border-l border-dashed"
+                    className="border-border min-h-full w-[1px] flex-1 border-s border-dashed"
                     initial={{ height: 0 }}
                     animate={{ height: '100%' }}
                     transition={{ duration: 0.5 }}
                 />
             </div>
             <motion.div
-                className="flex w-full flex-1 flex-col gap-4 overflow-hidden pb-2 pr-2"
+                className="flex w-full flex-1 flex-col gap-4 overflow-hidden pb-2 pe-2"
                 initial={{ opacity: 0, y: 5 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3 }}

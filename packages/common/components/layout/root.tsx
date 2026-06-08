@@ -39,8 +39,8 @@ export const RootLayout: FC<TRootLayout> = ({ children }) => {
                 <div className="flex flex-col items-center justify-center gap-2">
                     <IconMoodSadDizzy size={24} strokeWidth={2} className="text-muted-foreground" />
                     <span className="text-muted-foreground text-center text-sm">
-                        Mobile version is coming soon.
-                        <br /> Please use a desktop browser.
+                        نسخه موبایل به‌زودی منتشر می‌شود.
+                        <br /> لطفاً از مرورگر دسکتاپ استفاده کنید.
                     </span>
                 </div>
             </div>
@@ -56,8 +56,8 @@ export const RootLayout: FC<TRootLayout> = ({ children }) => {
             >
                 <Drawer.Portal>
                     <Drawer.Overlay className="fixed inset-0 z-30 backdrop-blur-sm" />
-                    <Drawer.Content className="fixed bottom-0 left-0 top-0 z-[50]">
-                        <Flex className="pr-2">
+                    <Drawer.Content className="fixed bottom-0 start-0 top-0 z-[50]">
+                        <Flex className="pe-2">
                             <Sidebar />
                         </Flex>
                     </Drawer.Content>
@@ -66,12 +66,12 @@ export const RootLayout: FC<TRootLayout> = ({ children }) => {
 
             {/* Main Content */}
             <Flex className="flex-1 overflow-hidden">
-                <motion.div className="flex w-full py-1 pr-1">
+                <motion.div className="flex w-full py-1 pe-1">
                     <AgentProvider>
                         <div className={containerClass}>
                             <div className="relative flex h-full w-0 flex-1 flex-row">
                                 <div className="flex w-full flex-col gap-2 overflow-y-auto">
-                                    <div className="from-secondary to-secondary/0 via-secondary/70 absolute left-0 right-0 top-0 z-40 flex flex-row items-center justify-center gap-1 bg-gradient-to-b p-2 pb-12"></div>
+                                    <div className="from-secondary to-secondary/0 via-secondary/70 absolute inset-x-0 top-0 z-40 flex flex-row items-center justify-center gap-1 bg-gradient-to-b p-2 pb-12"></div>
                                     {/* Auth Button Header */}
 
                                     {children}
@@ -115,10 +115,10 @@ export const SideDrawer = () => {
                         damping: 30,
                         exit: { duration: 0.2 },
                     }}
-                    className="flex min-h-[99dvh] w-[500px] shrink-0 flex-col overflow-hidden py-1.5 pl-0.5 pr-1.5"
+                    className="flex min-h-[99dvh] w-[500px] shrink-0 flex-col overflow-hidden py-1.5 ps-0.5 pe-1.5"
                 >
                     <div className="bg-background border-border shadow-subtle-xs flex h-full w-full flex-col overflow-hidden rounded-lg">
-                        <div className="border-border flex flex-row items-center justify-between gap-2 border-b py-1.5 pl-4 pr-2">
+                        <div className="border-border flex flex-row items-center justify-between gap-2 border-b py-1.5 ps-4 pe-2">
                             <div className="text-sm font-medium">
                                 {typeof sideDrawer.title === 'function'
                                     ? sideDrawer.title()
@@ -132,7 +132,7 @@ export const SideDrawer = () => {
                                 variant="secondary"
                                 size="icon-xs"
                                 onClick={() => dismissSideDrawer()}
-                                tooltip="Close"
+                                tooltip="بستن"
                             >
                                 <IconX size={14} strokeWidth={2} />
                             </Button>

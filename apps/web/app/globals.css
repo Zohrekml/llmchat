@@ -176,7 +176,7 @@ mark.prompt-highlight {
 .tiptap .is-editor-empty:first-child::before {
     color: hsl(var(--muted-foreground) / 0.5);
     content: attr(data-placeholder);
-    float: left;
+    float: inline-start;
     height: 0;
     pointer-events: none;
 }
@@ -184,7 +184,7 @@ mark.prompt-highlight {
 .dark .tiptap .is-editor-empty:first-child::before {
     color: hsl(var(--muted-foreground));
     content: attr(data-placeholder);
-    float: left;
+    float: inline-start;
     height: 0;
     pointer-events: none;
 }

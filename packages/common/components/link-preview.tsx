@@ -30,7 +30,7 @@ export const LinkPreviewPopover = memo(({ source, children }: LinkPreviewType) =
                 }}
             >
                 <IconExternalLink
-                    className="text-muted-foreground group-hover:text-brand absolute right-3 top-3"
+                    className="text-muted-foreground group-hover:text-brand absolute end-3 top-3"
                     size={14}
                 />
                 <LinkPreview source={source} />

@@ -20,10 +20,10 @@ export const ToolResultStep = memo(({ toolResult }: ToolResultProps) => {
             >
                 <div className="flex flex-row items-center gap-2.5">
                     <ToolResultIcon />
-                    <Badge>Result</Badge>
+                    <Badge>نتیجه</Badge>
                     <Badge>{toolResult.toolName}</Badge>
                 </div>
-                <div className="pr-2">
+                <div className="pe-2">
                     <IconCaretDownFilled
                         size={14}
                         strokeWidth={2}

@@ -24,7 +24,7 @@ export const TableOfMessages = () => {
 
     return (
         <div
-            className="absolute left-4 top-1/2 z-[10] flex -translate-y-1/2 flex-col items-end gap-1.5"
+            className="absolute start-4 top-1/2 z-[10] flex -translate-y-1/2 flex-col items-end gap-1.5"
             onMouseEnter={() => setIsHovering(true)}
             onMouseLeave={() => setIsHovering(false)}
         >
@@ -89,7 +89,7 @@ export const TableOfMessages = () => {
                                                 variant="ghost"
                                                 key={index}
                                                 className={cn(
-                                                    'text-muted-foreground/50 hover:text-foreground group line-clamp-2 h-auto min-h-7 w-full max-w-full cursor-pointer justify-end overflow-hidden whitespace-normal py-1 text-left text-sm',
+                                                    'text-muted-foreground/50 hover:text-foreground group line-clamp-2 h-auto min-h-7 w-full max-w-full cursor-pointer justify-end overflow-hidden whitespace-normal py-1 text-start text-sm',
                                                     isActive && 'text-foreground'
                                                 )}
                                             >

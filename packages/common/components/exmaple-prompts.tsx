@@ -11,38 +11,38 @@ import { Editor } from '@tiptap/react';
 
 export const examplePrompts = {
     howTo: [
-        'How to plan a sustainable vegetable garden for small spaces?',
-        'How to prepare for your first international travel experience?',
-        'How to set up a personal budget that actually works?',
-        'How to improve your public speaking skills for professional settings?',
+        'چطور یک باغچه سبزیجات پایدار برای فضاهای کوچک طراحی کنیم؟',
+        'چطور برای اولین سفر بین‌المللی خود آماده شویم؟',
+        'چطور یک بودجه شخصی بسازیم که واقعاً کارساز باشد؟',
+        'چطور مهارت‌های سخنرانی در جمع را برای محیط‌های حرفه‌ای بهبود دهیم؟',
     ],
 
     explainConcepts: [
-        'Explain how blockchain technology works in simple terms.',
-        'What is quantum computing and how does it differ from traditional computing?',
-        'Explain the concept of emotional intelligence and its importance.',
-        'How does carbon capture technology work to combat climate change?',
+        'فناوری بلاک‌چین را به زبان ساده توضیح بده.',
+        'محاسبات کوانتومی چیست و چه تفاوتی با محاسبات سنتی دارد؟',
+        'مفهوم هوش هیجانی و اهمیت آن را توضیح بده.',
+        'فناوری جذب کربن چگونه به مقابله با تغییرات اقلیمی کمک می‌کند؟',
     ],
 
     creative: [
-        "Write a short story about a chance encounter that changes someone's life.",
-        'Create a recipe for a fusion dish combining Italian and Japanese cuisines.',
-        'Design a fictional sustainable city of the future.',
-        'Develop a character profile for the protagonist of a science fiction novel.',
+        'یک داستان کوتاه درباره یک برخورد تصادفی که زندگی کسی را تغییر می‌دهد بنویس.',
+        'یک دستور پخت برای ترکیب غذاهای ایتالیایی و ژاپنی طراحی کن.',
+        'یک شهر پایدار خیالی برای آینده طراحی کن.',
+        'یک پروفایل شخصیتی برای قهرمان یک رمان علمی-تخیلی بساز.',
     ],
 
     advice: [
-        "What's the best approach to negotiate a salary increase?",
-        'How should I prepare for a marathon as a beginner runner?',
-        'What strategies can help manage work-life balance when working remotely?',
-        'What should I consider when adopting a pet for the first time?',
+        'بهترین روش برای مذاکره بر سر افزایش حقوق چیست؟',
+        'یک دونده مبتدی چگونه باید برای ماراتن آماده شود؟',
+        'چه راهکارهایی به مدیریت تعادل کار و زندگی در دورکاری کمک می‌کند؟',
+        'هنگام نگهداری از یک حیوان خانگی برای اولین بار باید به چه نکاتی توجه کرد؟',
     ],
 
     analysis: [
-        'Analyze the potential impact of artificial intelligence on healthcare.',
-        'Compare different approaches to addressing climate change.',
-        'Examine the pros and cons of various renewable energy sources.',
-        'Analyze how social media has transformed communication in the past decade.',
+        'تأثیر بالقوه هوش مصنوعی بر مراقبت‌های بهداشتی را تحلیل کن.',
+        'رویکردهای مختلف مقابله با تغییرات اقلیمی را مقایسه کن.',
+        'مزایا و معایب منابع مختلف انرژی تجدیدپذیر را بررسی کن.',
+        'تحلیل کن که شبکه‌های اجتماعی چگونه ارتباطات را در دهه گذشته دگرگون کرده‌اند.',
     ],
 };
 
@@ -61,11 +61,11 @@ export const getRandomPrompt = (category?: keyof typeof examplePrompts) => {
 
 // Map of category to icon component
 const categoryIcons = {
-    howTo: { name: 'How to', icon: IconQuestionMark, color: '!text-yellow-700' },
-    explainConcepts: { name: 'Explain Concepts', icon: IconBulb, color: '!text-blue-700' },
-    creative: { name: 'Creative', icon: IconPencil, color: '!text-green-700' },
-    advice: { name: 'Advice', icon: IconBook, color: '!text-purple-700' },
-    analysis: { name: 'Analysis', icon: IconChartBar, color: '!text-red-700' },
+    howTo: { name: 'چگونه', icon: IconQuestionMark, color: '!text-yellow-700' },
+    explainConcepts: { name: 'توضیح مفاهیم', icon: IconBulb, color: '!text-blue-700' },
+    creative: { name: 'خلاقانه', icon: IconPencil, color: '!text-green-700' },
+    advice: { name: 'مشاوره', icon: IconBook, color: '!text-purple-700' },
+    analysis: { name: 'تحلیل', icon: IconChartBar, color: '!text-red-700' },
 };
 
 export const ExamplePrompts = () => {

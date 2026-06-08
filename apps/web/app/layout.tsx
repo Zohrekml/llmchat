@@ -5,7 +5,7 @@ import { TooltipProvider, cn } from '@repo/ui';
 import { GeistMono } from 'geist/font/mono';
 import type { Viewport } from 'next';
 import { Metadata } from 'next';
-import { Bricolage_Grotesque } from 'next/font/google';
+import { Bricolage_Grotesque, Vazirmatn } from 'next/font/google';
 import localFont from 'next/font/local';
 
 const bricolage = Bricolage_Grotesque({
@@ -13,40 +13,45 @@ const bricolage = Bricolage_Grotesque({
     variable: '--font-bricolage',
 });
 
+const vazirmatn = Vazirmatn({
+    subsets: ['arabic', 'latin'],
+    variable: '--font-vazirmatn',
+});
+
 import './globals.css';
 
 export const metadata: Metadata = {
-    title: 'llmchat.co - Go Deeper with AI-Powered Research & Agentic Workflows',
+    title: 'llmchat.co - عمیق‌تر پژوهش کنید با ابزارهای پژوهشی و گردش‌کارهای هوشمند مبتنی بر هوش مصنوعی',
     description:
-        'Experience deep, AI-powered research with agentic workflows and a wide variety of models for advanced productivity.',
-    keywords: 'AI chat, LLM, language models, privacy, minimal UI, ollama, chatgpt',
+        'پژوهشی عمیق و مبتنی بر هوش مصنوعی را همراه با گردش‌کارهای هوشمند و طیف گسترده‌ای از مدل‌ها برای بهره‌وری پیشرفته تجربه کنید.',
+    keywords: 'چت هوش مصنوعی, مدل زبانی, حریم خصوصی, رابط کاربری ساده, ollama, chatgpt',
     authors: [{ name: 'Trendy design', url: 'https://trendy.design' }],
     creator: 'Trendy design',
     publisher: 'Trendy design',
     openGraph: {
-        title: 'llmchat.co - Go Deeper with AI-Powered Research & Agentic Workflows',
+        title: 'llmchat.co - عمیق‌تر پژوهش کنید با ابزارهای پژوهشی و گردش‌کارهای هوشمند مبتنی بر هوش مصنوعی',
         siteName: 'llmchat.co',
         description:
-            'Experience deep, AI-powered research with agentic workflows and a wide variety of models for advanced productivity.',
+            'پژوهشی عمیق و مبتنی بر هوش مصنوعی را همراه با گردش‌کارهای هوشمند و طیف گسترده‌ای از مدل‌ها برای بهره‌وری پیشرفته تجربه کنید.',
         url: 'https://llmchat.co',
         type: 'website',
-        locale: 'en_US',
+        locale: 'fa_IR',
         images: [
             {
                 url: 'https://llmchat.co/og-image.jpg',
                 width: 1200,
                 height: 630,
-                alt: 'LLMChat Preview',
+                alt: 'پیش‌نمایش LLMChat',
             },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'llmchat.co - Go Deeper with AI-Powered Research & Agentic Workflows',
+        title: 'llmchat.co - عمیق‌تر پژوهش کنید با ابزارهای پژوهشی و گردش‌کارهای هوشمند مبتنی بر هوش مصنوعی',
         site: 'llmchat.co',
         creator: '@llmchat_co',
         description:
-            'Experience deep, AI-powered research with agentic workflows and a wide variety of models for advanced productivity.',
+            'پژوهشی عمیق و مبتنی بر هوش مصنوعی را همراه با گردش‌کارهای هوشمند و طیف گسترده‌ای از مدل‌ها برای بهره‌وری پیشرفته تجربه کنید.',
         images: ['https://llmchat.co/twitter-image.jpg'],
     },
     robots: {
@@ -89,8 +94,15 @@ export default function ParentLayout({
 }>) {
     return (
         <html
-            lang="en"
-            className={cn(GeistMono.variable, inter.variable, clash.variable, bricolage.variable)}
+            lang="fa"
+            dir="rtl"
+            className={cn(
+                GeistMono.variable,
+                inter.variable,
+                clash.variable,
+                bricolage.variable,
+                vazirmatn.variable
+            )}
             suppressHydrationWarning
         >
             <head>

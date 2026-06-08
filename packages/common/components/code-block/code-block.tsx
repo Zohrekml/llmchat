@@ -88,7 +88,7 @@ export const CodeBlock = ({
             )}
         >
             {showHeader && (
-                <div className="text-foreground flex items-center justify-between py-1 pl-3 pr-1">
+                <div className="text-foreground flex items-center justify-between py-1 ps-3 pe-1">
                     <p className="text-muted-foreground flex flex-row items-center gap-2 text-xs tracking-wide">
                         {getLangIcon()}
                         {lang}

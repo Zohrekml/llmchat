@@ -61,7 +61,7 @@ export const Message = memo(({ message, imageAttachment, threadItem }: MessagePr
                         </div>
                         <div
                             className={cn(
-                                'absolute bottom-0 left-0 right-0 hidden flex-col items-center  group-hover:flex',
+                                'absolute inset-x-0 bottom-0 hidden flex-col items-center  group-hover:flex',
                                 showExpandButton && 'flex'
                             )}
                         >
@@ -97,7 +97,7 @@ export const Message = memo(({ message, imageAttachment, threadItem }: MessagePr
                                     }
                                     variant="bordered"
                                     size="icon-sm"
-                                    tooltip="Edit"
+                                    tooltip="ویرایش"
                                     onClick={() => setIsEditing(true)}
                                 >
                                     <IconPencil size={14} strokeWidth={2} />
@@ -184,12 +184,12 @@ export const EditMessage = memo(({ message, onCancel, threadItem, width }: TEdit
                         onClick={() => {
                             handleSave(editor?.getText() || '');
                         }}
-                        tooltip={status === 'copied' ? 'Copied' : 'Copy'}
+                        tooltip={status === 'copied' ? 'کپی شد' : 'کپی'}
                     >
-                        Save
+                        ذخیره
                     </Button>
-                    <Button variant="bordered" size="xs" tooltip="Edit" onClick={onCancel}>
-                        Cancel
+                    <Button variant="bordered" size="xs" tooltip="ویرایش" onClick={onCancel}>
+                        انصراف
                     </Button>
                 </div>
             </div>

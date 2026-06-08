@@ -68,11 +68,15 @@ const getApiKey = (provider: ProviderEnumType): string => {
   return '';
 };
 
+// Metis (https://metisai.ir) is an OpenAI-compatible proxy used instead of the official OpenAI API
+const METIS_OPENAI_BASE_URL = 'https://api.metisai.ir/openai/v1';
+
 export const getProviderInstance = (provider: ProviderEnumType) => {
   switch (provider) {
     case Providers.OPENAI:
       return createOpenAI({
         apiKey: getApiKey(Providers.OPENAI),
+        baseURL: METIS_OPENAI_BASE_URL,
       });
     case 'anthropic':
       return createAnthropic({
@@ -97,6 +101,7 @@ export const getProviderInstance = (provider: ProviderEnumType) => {
     default:
       return createOpenAI({
         apiKey: getApiKey(Providers.OPENAI),
+        baseURL: METIS_OPENAI_BASE_URL,
       });
   }
 };

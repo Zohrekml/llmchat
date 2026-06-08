@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
         name: 'llmchat.co',
         short_name: 'llmchat.co',
         description:
-            'llmchat.co is a modern AI chat client that allows you to chat with AI in a more intuitive way.',
+            'llmchat.co یک کلاینت چت هوش مصنوعی مدرن است که به شما امکان می‌دهد به شیوه‌ای شهودی‌تر با هوش مصنوعی گفتگو کنید.',
         start_url: '/',
         display: 'standalone',
         background_color: 'hsl(60 20% 99%)',

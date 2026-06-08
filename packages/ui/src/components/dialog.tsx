@@ -57,12 +57,12 @@ const DialogContent = React.forwardRef<
             {children}
             <DialogPrimitive.Close
                 className={cn(
-                    'ring-offset-background focus:ring-ring data-[state=open]:bg-accent data-[state=open]:text-muted-foreground hover:bg-foreground/10 absolute right-4 top-4 z-[50] flex h-7 w-7 items-center justify-center rounded-lg opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-offset-2',
+                    'ring-offset-background focus:ring-ring data-[state=open]:bg-accent data-[state=open]:text-muted-foreground hover:bg-foreground/10 absolute end-4 top-4 z-[50] flex h-7 w-7 items-center justify-center rounded-lg opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-offset-2',
                     closeButtonClassName
                 )}
             >
                 <IconX size={16} strokeWidth={2.5} />
-                <span className="sr-only">Close</span>
+                <span className="sr-only">بستن</span>
             </DialogPrimitive.Close>
         </DialogPrimitive.Content>
     </DialogPortal>
@@ -71,7 +71,7 @@ DialogContent.displayName = DialogPrimitive.Content.displayName;
 
 const DialogHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
     <div
-        className={cn('flex flex-col space-y-1.5 text-center sm:text-left', className)}
+        className={cn('flex flex-col space-y-1.5 text-center sm:text-start', className)}
         {...props}
     />
 );
@@ -79,7 +79,7 @@ DialogHeader.displayName = 'DialogHeader';
 
 const DialogFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
     <div
-        className={cn('flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2', className)}
+        className={cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', className)}
         {...props}
     />
 );

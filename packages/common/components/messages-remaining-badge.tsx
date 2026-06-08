@@ -30,18 +30,18 @@ export function MessagesRemainingBadge() {
             >
                 <div className="text-muted-foreground/50 text-xs">
                     {creditLimit.remaining === 0
-                        ? 'You have no credits left today.'
-                        : `You have ${creditLimit.remaining} credits left today.`}{' '}
-                    For continuous use,
+                        ? 'امروز اعتباری برایتان باقی نمانده است.'
+                        : `امروز ${creditLimit.remaining} اعتبار برایتان باقی مانده است.`}{' '}
+                    برای استفاده مداوم،
                     <span
-                        className="inline-flex shrink-0 cursor-pointer flex-row items-center gap-1 pl-1 font-medium "
+                        className="inline-flex shrink-0 cursor-pointer flex-row items-center gap-1 ps-1 font-medium "
                         onClick={() => {
                             setIsSettingsOpen(true);
                             setSettingTab('api-keys');
                         }}
                     >
                         <span className="text-muted-foreground inline-flex flex-row items-center gap-1 px-1 underline underline-offset-2">
-                            Add your own API key
+                            کلید API خود را اضافه کنید
                         </span>
                     </span>
                 </div>

@@ -28,7 +28,7 @@ export const CustomSignIn = ({
     const handleVerify = async () => {
         // Check if code is complete
         if (code.length !== 6) {
-            setError('Please enter the complete 6-digit code');
+            setError('لطفاً کد ۶ رقمی را به طور کامل وارد کنید');
             return;
         }
 
@@ -62,7 +62,7 @@ export const CustomSignIn = ({
                     }
 
                     console.error('Sign-in error:', error);
-                    setError('Something went wrong while signing in. Please try again.');
+                    setError('مشکلی در ورود پیش آمد. لطفاً دوباره تلاش کنید.');
                 }
             } else {
                 console.error('Verification error:', error);
@@ -133,11 +133,11 @@ export const CustomSignIn = ({
         setError('');
 
         if (!email) {
-            setError('Email is required');
+            setError('وارد کردن ایمیل الزامی است');
             setIsLoading(null);
             return;
         } else if (!validateEmail(email)) {
-            setError('Please enter a valid email');
+            setError('لطفاً یک ایمیل معتبر وارد کنید');
             setIsLoading(null);
             return;
         }
@@ -189,16 +189,16 @@ export const CustomSignIn = ({
                 } catch (error: any) {
                     console.log(error.message);
                     if (error.includes('Incorrect code')) {
-                        setError('Incorrect code. Please try again.');
+                        setError('کد نادرست است. لطفاً دوباره تلاش کنید.');
                     } else {
                         console.error('Sign-in error:', error);
-                        setError('Something went wrong while signing in. Please try again.');
+                        setError('مشکلی در ورود پیش آمد. لطفاً دوباره تلاش کنید.');
                     }
                 }
             } else {
                 console.error('Authentication error:', error);
                 setError(
-                    error?.errors?.[0]?.longMessage || 'Authentication failed. Please try again.'
+                    error?.errors?.[0]?.longMessage || 'احراز هویت ناموفق بود. لطفاً دوباره تلاش کنید.'
                 );
             }
         } finally {
@@ -212,7 +212,7 @@ export const CustomSignIn = ({
 
         // Check if email is available
         if (!email) {
-            setError('Email is missing. Please try again.');
+            setError('ایمیل وارد نشده است. لطفاً دوباره تلاش کنید.');
             return;
         }
 
@@ -253,11 +253,11 @@ export const CustomSignIn = ({
                     if (isClerkAPIResponseError(error)) {
                         console.error('Error resending code:', error);
                     }
-                    setError('Failed to resend code. Please try again.');
+                    setError('ارسال مجدد کد با خطا مواجه شد. لطفاً دوباره تلاش کنید.');
                 }
             } else {
                 console.error('Error resending code:', error);
-                setError('Failed to resend code. Please try again.');
+                setError('ارسال مجدد کد با خطا مواجه شد. لطفاً دوباره تلاش کنید.');
             }
         } finally {
             // Wait a moment before allowing another resend (to prevent spam)
@@ -272,11 +272,11 @@ export const CustomSignIn = ({
             <div className="flex w-[300px] flex-col items-center gap-4">
                 <div className="flex flex-col items-center gap-1">
                     <h2 className="font-clash text-foreground !text-brand text-center text-[24px] font-semibold leading-tight">
-                        Check your email
+                        ایمیل خود را بررسی کنید
                     </h2>
                     <p className="text-muted-foreground text-center text-sm">
-                        We've sent a code to your email. Please check your inbox and enter the code
-                        to continue.
+                        کدی به ایمیل شما ارسال کردیم. لطفاً صندوق ورودی خود را بررسی کرده و کد را
+                        برای ادامه وارد کنید.
                     </p>
                 </div>
                 <InputOTP
@@ -296,21 +296,21 @@ export const CustomSignIn = ({
                     </InputOTPGroup>
                 </InputOTP>
                 <p className="text-muted-foreground text-center text-sm">
-                    Didn't receive an email?{' '}
+                    ایمیلی دریافت نکردید؟{' '}
                     <span
                         className={`hover:text-brand text-brand cursor-pointer underline ${
                             resending ? 'pointer-events-none opacity-70' : ''
                         }`}
                         onClick={handleSendCode}
                     >
-                        {resending ? 'Sending...' : 'Resend Code'}
+                        {resending ? 'در حال ارسال...' : 'ارسال مجدد کد'}
                     </span>
                 </p>
 
                 <div id="clerk-captcha"></div>
                 <div className="text-muted-foreground text-center text-sm">
                     {error && <p className="text-rose-400">{error}</p>}
-                    {resending && <p className="text-brand">Sending verification code...</p>}
+                    {resending && <p className="text-brand">در حال ارسال کد تأیید...</p>}
                 </div>
             </div>
         );
@@ -324,13 +324,13 @@ export const CustomSignIn = ({
                 }}
                 variant="ghost"
                 size="icon-sm"
-                className="absolute right-2 top-2"
+                className="absolute end-2 top-2"
             >
                 <IconX className="h-4 w-4" />
             </Button>
             <div className="flex w-[320px] flex-col items-center gap-8">
                 <h2 className="text-muted-foreground/70 text-center text-[24px] font-semibold leading-tight">
-                    Sign in to unlock <br /> advanced research tools
+                    برای دسترسی به ابزارهای پیشرفته پژوهش <br /> وارد شوید
                 </h2>
 
                 <div className="flex w-[300px] flex-col space-y-1.5">
@@ -340,11 +340,11 @@ export const CustomSignIn = ({
                         variant="bordered"
                     >
                         {isLoading === 'google' ? (
-                            <div className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"></div>
+                            <div className="me-2 h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"></div>
                         ) : (
                             <FaGoogle className=" size-3" />
                         )}
-                        {isLoading === 'google' ? 'Authenticating...' : 'Continue with Google'}
+                        {isLoading === 'google' ? 'در حال احراز هویت...' : 'ادامه با گوگل'}
                     </Button>
 
                     <Button
@@ -353,27 +353,28 @@ export const CustomSignIn = ({
                         variant="bordered"
                     >
                         {isLoading === 'github' ? (
-                            <div className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"></div>
+                            <div className="me-2 h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"></div>
                         ) : (
                             <FaGithub className=" size-3" />
                         )}
-                        {isLoading === 'github' ? 'Authenticating...' : 'Continue with GitHub'}
+                        {isLoading === 'github' ? 'در حال احراز هویت...' : 'ادامه با گیت‌هاب'}
                     </Button>
                 </div>
                 <div className="text-muted-foreground/50 w-full text-center text-xs">
                     <span className="text-muted-foreground/50">
-                        By using this app, you agree to the{' '}
+                        با استفاده از این برنامه، شما با{' '}
                     </span>
                     <a href="/terms" className="hover:text-foreground underline">
-                        Terms of Service
+                        شرایط استفاده از خدمات
                     </a>{' '}
-                    and{' '}
+                    و{' '}
                     <a href="/privacy" className="hover:text-foreground underline">
-                        Privacy Policy
-                    </a>
+                        حریم خصوصی
+                    </a>{' '}
+                    موافقت می‌کنید
                 </div>
                 <Button variant="ghost" size="sm" className="w-full" onClick={onClose}>
-                    Close
+                    بستن
                 </Button>
             </div>
         </>

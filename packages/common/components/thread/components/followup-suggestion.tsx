@@ -48,7 +48,7 @@ export const FollowupSuggestions = ({ suggestions }: { suggestions: string[] }) 
                             variant="bordered"
                             size="default"
                             rounded="lg"
-                            className=" hover:text-brand group h-auto min-h-7 max-w-full cursor-pointer justify-start overflow-hidden whitespace-normal py-1.5 text-left"
+                            className=" hover:text-brand group h-auto min-h-7 max-w-full cursor-pointer justify-start overflow-hidden whitespace-normal py-1.5 text-start"
                             onClick={() => {
                                 editor?.commands.clearContent();
                                 editor?.commands.insertContent(suggestion);

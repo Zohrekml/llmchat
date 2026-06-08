@@ -16,11 +16,11 @@ export default function GlobalError({ error }: { error: Error }) {
             <body>
                 <div className="flex h-screen w-screen flex-col items-center justify-center bg-emerald-50">
                     <div className="flex w-[300px] flex-col gap-2">
-                        <p className="text-base">Oops! Something went wrong.</p>
+                        <p className="text-base">اوه! مشکلی پیش آمد.</p>
                         <p className="text-brand text-sm">
-                            It seems we encountered an unexpected error. Please try refreshing the
-                            page or check back later. If the problem persists, feel free to{' '}
-                            <a href="mailto:hello@llmchat.com">contact team</a>.
+                            به نظر می‌رسد با خطایی غیرمنتظره مواجه شدیم. لطفاً صفحه را تازه‌سازی
+                            کنید یا بعداً دوباره تلاش کنید. اگر مشکل ادامه داشت، می‌توانید با{' '}
+                            <a href="mailto:hello@llmchat.com">تیم پشتیبانی تماس بگیرید</a>.
                         </p>
                     </div>
                 </div>
