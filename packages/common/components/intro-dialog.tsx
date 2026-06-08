@@ -1,5 +1,5 @@
 import { useUser } from '@clerk/nextjs';
-import { cn, Dialog, DialogContent } from '@repo/ui';
+import { Badge, cn, Dialog, DialogContent } from '@repo/ui';
 import { IconCircleCheckFilled } from '@tabler/icons-react';
 import { useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
@@ -83,12 +83,13 @@ export const IntroDialog = () => {
                         >
                             <Logo className="text-brand size-5" />
                             <p className="font-clash text-foreground text-lg font-bold tracking-wide">
-                                llmchat.co
+                                هم‌مسیر
                             </p>
+                            <Badge variant="secondary" className="bg-brand/10 text-brand rounded-full">
+                                <span className="text-xs font-medium">مشاوره‌ی فعال</span>
+                            </Badge>
                         </div>
-                        <p className="text-base font-semibold">
-                            خصوصی، متن‌باز و ساخته‌شده برای شما
-                        </p>
+                        <p className="text-base font-semibold">مشاور شغلی هوشمند</p>
                     </div>
 
                     <div className="flex flex-col gap-2">

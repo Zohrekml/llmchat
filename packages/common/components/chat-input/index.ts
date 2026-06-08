@@ -6,4 +6,5 @@ export * from './image-dropzone';
 export * from './image-dropzone-root';
 export * from './image-upload';
 export * from './input';
+export * from './resume-upload';
 export * from './selected-context';

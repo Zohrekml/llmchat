@@ -1,0 +1,73 @@
+import { useChatStore } from '@repo/common/store';
+import { Button } from '@repo/ui';
+import { Editor } from '@tiptap/react';
+import { Compass, FileSearch, Github, Handshake, Linkedin, Mic, type LucideIcon } from 'lucide-react';
+
+export type TQuickAction = {
+    label: string;
+    message: string;
+    icon: LucideIcon;
+};
+
+export const quickActions: TQuickAction[] = [
+    {
+        label: 'بررسی رزومه',
+        message: 'میخوام رزومه‌مو بررسی کنی و بهم بازخورد بدی',
+        icon: FileSearch,
+    },
+    {
+        label: 'آمادگی مصاحبه',
+        message: 'میخوام برای مصاحبه‌ی فنی آماده بشم',
+        icon: Mic,
+    },
+    {
+        label: 'مسیر شغلی',
+        message: 'نمیدونم چه مسیر شغلی‌ای انتخاب کنم، کمکم کن',
+        icon: Compass,
+    },
+    {
+        label: 'مذاکره حقوق',
+        message: 'چطور برای اولین شغلم حقوق مذاکره کنم؟',
+        icon: Handshake,
+    },
+    {
+        label: 'پورتفولیو GitHub',
+        message: 'چه پروژه‌هایی بسازم تا گیت‌هابم قوی بشه؟',
+        icon: Github,
+    },
+    {
+        label: 'پروفایل لینکدین',
+        message: 'میخوام پروفایل لینکدینم رو حرفه‌ای کنم',
+        icon: Linkedin,
+    },
+];
+
+export const QuickActions = ({ sendMessage }: { sendMessage: () => void }) => {
+    const editor: Editor | undefined = useChatStore(state => state.editor);
+
+    const handleActionClick = (message: string) => {
+        if (!editor) return;
+        editor.commands.clearContent();
+        editor.commands.insertContent(message);
+        sendMessage();
+    };
+
+    if (!editor) return null;
+
+    return (
+        <div className="animate-fade-in mb-8 flex w-full flex-wrap justify-center gap-2 p-6 duration-[1000ms]">
+            {quickActions.map((action, index) => (
+                <Button
+                    key={index}
+                    variant="bordered"
+                    rounded="full"
+                    size="sm"
+                    onClick={() => handleActionClick(action.message)}
+                >
+                    <action.icon size={16} className="text-muted-foreground/50" />
+                    {action.label}
+                </Button>
+            ))}
+        </div>
+    );
+};

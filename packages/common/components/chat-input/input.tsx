@@ -17,9 +17,11 @@ import { useAgentStream } from '../../hooks/agent-provider';
 import { useChatEditor } from '../../hooks/use-editor';
 import { useChatStore } from '../../store';
 import { ExamplePrompts } from '../exmaple-prompts';
+import { QuickActions } from '../quick-actions';
 import { ChatModeButton, GeneratingStatus, SendStopButton, WebSearchButton } from './chat-actions';
 import { ChatEditor } from './chat-editor';
 import { ImageUpload } from './image-upload';
+import { ResumeUpload } from './resume-upload';
 
 export const ChatInput = ({
     showGreeting = true,
@@ -64,7 +66,7 @@ export const ChatInput = ({
     const { dropzonProps, handleImageUpload } = useImageAttachment();
     const { push } = useRouter();
     const chatMode = useChatStore(state => state.chatMode);
-    const sendMessage = async () => {
+    const sendMessage = async (overrideQuery?: string) => {
         if (
             !isSignedIn &&
             !!ChatModeConfig[chatMode as keyof typeof ChatModeConfig]?.isAuthRequired
@@ -73,7 +75,9 @@ export const ChatInput = ({
             return;
         }
 
-        if (!editor?.getText()) {
+        const query = overrideQuery ?? editor?.getText();
+
+        if (!query) {
             return;
         }
 
@@ -83,14 +87,14 @@ export const ChatInput = ({
             const optimisticId = uuidv4();
             push(`/chat/${optimisticId}`);
             createThread(optimisticId, {
-                title: editor?.getText(),
+                title: query,
             });
             threadId = optimisticId;
         }
 
         // First submit the message
         const formData = new FormData();
-        formData.append('query', editor.getText());
+        formData.append('query', query);
         imageAttachment?.base64 && formData.append('imageAttachment', imageAttachment?.base64);
         const threadItems = currentThreadId ? await getThreadItems(currentThreadId.toString()) : [];
 
@@ -105,7 +109,7 @@ export const ChatInput = ({
             useWebSearch,
         });
         window.localStorage.removeItem('draft-message');
-        editor.commands.clearContent();
+        editor?.commands.clearContent();
         clearImageAttachment();
     };
 
@@ -167,6 +171,14 @@ export const ChatInput = ({
                                                     tooltip="پیوست تصویر"
                                                     showIcon={true}
                                                     handleImageUpload={handleImageUpload}
+                                                />
+                                                <ResumeUpload
+                                                    id="resume-upload"
+                                                    onExtracted={resumeText =>
+                                                        sendMessage(
+                                                            `این رزومه‌ی منه، لطفاً با دقت بررسیش کن و بازخورد بده:\n\n${resumeText}`
+                                                        )
+                                                    }
                                                 />
                                             </Flex>
                                         )}
@@ -244,10 +256,18 @@ export const ChatInput = ({
                             className="mb-4 flex w-full flex-col items-center gap-1"
                         >
                             <AnimatedTitles />
+                            <p className="text-muted-foreground text-center text-sm">
+                                کمک می‌کنم رزومه بسازی، برای مصاحبه آماده بشی و مسیر شغلیت رو پیدا
+                                کنی.
+                            </p>
+                            <p className="text-muted-foreground/70 text-center text-xs">
+                                راهنمایی بر اساس علاقه، بازار کار و نقاط قوت تو
+                            </p>
                         </motion.div>
                     )}
 
                     {renderChatBottom()}
+                    {!currentThreadId && showGreeting && <QuickActions sendMessage={sendMessage} />}
                     {!currentThreadId && showGreeting && <ExamplePrompts />}
 
                     {/* <ChatFooter /> */}
@@ -269,11 +289,11 @@ const AnimatedTitles = ({ titles = [] }: AnimatedTitlesProps) => {
             const hour = new Date().getHours();
 
             if (hour >= 5 && hour < 12) {
-                return 'صبح بخیر';
+                return 'هم‌مسیر';
             } else if (hour >= 12 && hour < 18) {
-                return 'ظهر بخیر';
+                return 'هم‌مسیر';
             } else {
-                return 'عصر بخیر';
+                return 'هم‌مسیر';
             }
         };
 
