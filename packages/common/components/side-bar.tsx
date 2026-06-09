@@ -1,6 +1,6 @@
 'use client';
 import { useClerk, useUser } from '@clerk/nextjs';
-import { FullPageLoader, HistoryItem, Logo } from '@repo/common/components';
+import { FullPageLoader, HistoryItem, Logo, ThemeToggle } from '@repo/common/components';
 import { useRootContext } from '@repo/common/context';
 import { useAppStore, useChatStore } from '@repo/common/store';
 import { Thread } from '@repo/shared/types';
@@ -148,16 +148,19 @@ export const Sidebar = () => {
                         </motion.div>
                     </Link>
                     {isSidebarOpen && (
-                        <Button
-                            variant="ghost"
-                            tooltip="بستن نوار کناری"
-                            tooltipSide="right"
-                            size="icon-sm"
-                            onClick={() => setIsSidebarOpen(prev => !prev)}
-                            className={cn(!isSidebarOpen && 'mx-auto', 'me-2')}
-                        >
-                            <IconArrowBarLeft size={16} strokeWidth={2} />
-                        </Button>
+                        <Flex gap="xs" items="center" className="me-2">
+                            <ThemeToggle />
+                            <Button
+                                variant="ghost"
+                                tooltip="بستن نوار کناری"
+                                tooltipSide="right"
+                                size="icon-sm"
+                                onClick={() => setIsSidebarOpen(prev => !prev)}
+                                className={cn(!isSidebarOpen && 'mx-auto')}
+                            >
+                                <IconArrowBarLeft size={16} strokeWidth={2} />
+                            </Button>
+                        </Flex>
                     )}
                 </div>
                 <Flex

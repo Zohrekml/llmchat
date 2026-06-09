@@ -1,7 +1,7 @@
 import { useChatStore } from '@repo/common/store';
 import { Button } from '@repo/ui';
 import { Editor } from '@tiptap/react';
-import { Compass, FileSearch, Github, Handshake, Linkedin, Mic, type LucideIcon } from 'lucide-react';
+import { Compass, FileSearch, Github, Linkedin, Mic, type LucideIcon } from 'lucide-react';
 
 export type TQuickAction = {
     label: string;
@@ -24,11 +24,6 @@ export const quickActions: TQuickAction[] = [
         label: 'مسیر شغلی',
         message: 'نمیدونم چه مسیر شغلی‌ای انتخاب کنم، کمکم کن',
         icon: Compass,
-    },
-    {
-        label: 'مذاکره حقوق',
-        message: 'چطور برای اولین شغلم حقوق مذاکره کنم؟',
-        icon: Handshake,
     },
     {
         label: 'پورتفولیو GitHub',
@@ -55,7 +50,7 @@ export const QuickActions = ({ sendMessage }: { sendMessage: () => void }) => {
     if (!editor) return null;
 
     return (
-        <div className="animate-fade-in mb-8 flex w-full flex-wrap justify-center gap-2 p-6 duration-[1000ms]">
+        <div className="animate-fade-in mb-8 flex w-full flex-nowrap justify-center gap-2 overflow-x-auto p-6 duration-[1000ms]">
             {quickActions.map((action, index) => (
                 <Button
                     key={index}

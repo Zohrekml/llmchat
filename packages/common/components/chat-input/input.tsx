@@ -16,7 +16,6 @@ import { useShallow } from 'zustand/react/shallow';
 import { useAgentStream } from '../../hooks/agent-provider';
 import { useChatEditor } from '../../hooks/use-editor';
 import { useChatStore } from '../../store';
-import { ExamplePrompts } from '../exmaple-prompts';
 import { QuickActions } from '../quick-actions';
 import { ChatModeButton, GeneratingStatus, SendStopButton, WebSearchButton } from './chat-actions';
 import { ChatEditor } from './chat-editor';
@@ -268,7 +267,6 @@ export const ChatInput = ({
 
                     {renderChatBottom()}
                     {!currentThreadId && showGreeting && <QuickActions sendMessage={sendMessage} />}
-                    {!currentThreadId && showGreeting && <ExamplePrompts />}
 
                     {/* <ChatFooter /> */}
                 </Flex>
