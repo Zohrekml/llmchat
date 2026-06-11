@@ -1,5 +1,6 @@
+import { runCareerAdvisorAgent } from '@repo/ai/langgraph';
 import { runWorkflow } from '@repo/ai/workflow';
-import { CHAT_MODE_CREDIT_COSTS } from '@repo/shared/config';
+import { CHAT_MODE_CREDIT_COSTS, ChatMode } from '@repo/shared/config';
 import { logger } from '@repo/shared/logger';
 import { EVENT_TYPES, posthog } from '@repo/shared/posthog';
 import { Geo } from '@vercel/functions';
@@ -66,6 +67,55 @@ export async function executeStream({
         const creditCost = CHAT_MODE_CREDIT_COSTS[data.mode];
 
         const { signal } = abortController;
+
+        // Simple chat modes (no Deep/Pro research, no web search) are handled by the
+        // LangGraph career advisor agent running directly inside this API route.
+        const isSimpleChatMode =
+            data.mode !== ChatMode.Deep && data.mode !== ChatMode.Pro && !data.webSearch;
+
+        if (isSimpleChatMode) {
+            await runCareerAdvisorAgent({
+                messages: data.messages,
+                signal,
+                onUpdate: update => {
+                    sendMessage(controller, encoder, {
+                        type: 'answer',
+                        threadId: data.threadId,
+                        threadItemId: data.threadItemId,
+                        parentThreadItemId: data.parentThreadItemId,
+                        query: data.prompt,
+                        mode: data.mode,
+                        webSearch: false,
+                        showSuggestions: false,
+                        answer: update,
+                    });
+                },
+            });
+
+            sendMessage(controller, encoder, {
+                type: 'status',
+                threadId: data.threadId,
+                threadItemId: data.threadItemId,
+                parentThreadItemId: data.parentThreadItemId,
+                query: data.prompt,
+                mode: data.mode,
+                webSearch: false,
+                showSuggestions: false,
+                status: 'COMPLETED',
+            });
+
+            await onFinish?.();
+
+            sendMessage(controller, encoder, {
+                type: 'done',
+                status: 'complete',
+                threadId: data.threadId,
+                threadItemId: data.threadItemId,
+                parentThreadItemId: data.parentThreadItemId,
+            });
+
+            return { success: true };
+        }
 
         const workflow = runWorkflow({
             mode: data.mode,
