@@ -37,12 +37,10 @@ const loadInitialData = async () => {
         : {
               customInstructions: undefined,
               model: models[0].id,
-              useWebSearch: false,
               showSuggestions: true,
               chatMode: ChatMode.GPT_4o_Mini,
           };
     const chatMode = config.chatMode || ChatMode.GPT_4o_Mini;
-    const useWebSearch = typeof config.useWebSearch === 'boolean' ? config.useWebSearch : false;
     const customInstructions = config.customInstructions || '';
 
     const initialThreads = threads.length ? threads : [];
@@ -51,7 +49,6 @@ const loadInitialData = async () => {
         threads: initialThreads.sort((a, b) => b.createdAt?.getTime() - a.createdAt?.getTime()),
         currentThreadId: config.currentThreadId || initialThreads[0]?.id,
         config,
-        useWebSearch,
         chatMode,
         customInstructions,
         showSuggestions: config.showSuggestions ?? true,
@@ -61,13 +58,11 @@ const loadInitialData = async () => {
 type State = {
     model: Model;
     isGenerating: boolean;
-    useWebSearch: boolean;
     customInstructions: string;
     showSuggestions: boolean;
     editor: any;
     chatMode: ChatMode;
     context: string;
-    imageAttachment: { base64?: string; file?: File };
     abortController: AbortController | null;
     threads: Thread[];
     threadItems: ThreadItem[];
@@ -79,22 +74,12 @@ type State = {
     isLoadingThreads: boolean;
     isLoadingThreadItems: boolean;
     currentSources: string[];
-    creditLimit: {
-        remaining: number | undefined;
-        maxLimit: number | undefined;
-        reset: string | undefined;
-        isAuthenticated: boolean;
-        isFetched: boolean;
-    };
 };
 
 type Actions = {
     setModel: (model: Model) => void;
     setEditor: (editor: any) => void;
     setContext: (context: string) => void;
-    fetchRemainingCredits: () => Promise<void>;
-    setImageAttachment: (imageAttachment: { base64?: string; file?: File }) => void;
-    clearImageAttachment: () => void;
     setIsGenerating: (isGenerating: boolean) => void;
     stopGeneration: () => void;
     setAbortController: (abortController: AbortController) => void;
@@ -120,7 +105,6 @@ type Actions = {
     setCurrentThreadItem: (threadItem: ThreadItem) => void;
     clearAllThreads: () => void;
     setCurrentSources: (sources: string[]) => void;
-    setUseWebSearch: (useWebSearch: boolean) => void;
     setShowSuggestions: (showSuggestions: boolean) => void;
 };
 
@@ -441,25 +425,16 @@ export const useChatStore = create(
         threads: [],
         chatMode: ChatMode.GPT_4o_Mini,
         threadItems: [],
-        useWebSearch: false,
         customInstructions: '',
         currentThreadId: null,
         activeThreadItemView: null,
         currentThread: null,
         currentThreadItem: null,
-        imageAttachment: { base64: undefined, file: undefined },
         messageGroups: [],
         abortController: null,
         isLoadingThreads: false,
         isLoadingThreadItems: false,
         currentSources: [],
-        creditLimit: {
-            remaining: undefined,
-            maxLimit: undefined,
-            reset: undefined,
-            isAuthenticated: false,
-            isFetched: false,
-        },
         showSuggestions: true,
 
         setCustomInstructions: (customInstructions: string) => {
@@ -473,18 +448,6 @@ export const useChatStore = create(
             });
         },
 
-        setImageAttachment: (imageAttachment: { base64?: string; file?: File }) => {
-            set(state => {
-                state.imageAttachment = imageAttachment;
-            });
-        },
-
-        clearImageAttachment: () => {
-            set(state => {
-                state.imageAttachment = { base64: undefined, file: undefined };
-            });
-        },
-
         setActiveThreadItemView: (threadItemId: string) => {
             set(state => {
                 state.activeThreadItemView = threadItemId;
@@ -495,14 +458,6 @@ export const useChatStore = create(
             localStorage.setItem(CONFIG_KEY, JSON.stringify({ showSuggestions }));
             set(state => {
                 state.showSuggestions = showSuggestions;
-            });
-        },
-
-        setUseWebSearch: (useWebSearch: boolean) => {
-            const existingConfig = JSON.parse(localStorage.getItem(CONFIG_KEY) || '{}');
-            localStorage.setItem(CONFIG_KEY, JSON.stringify({ ...existingConfig, useWebSearch }));
-            set(state => {
-                state.useWebSearch = useWebSearch;
             });
         },
 
@@ -533,23 +488,6 @@ export const useChatStore = create(
                         : thread
                 );
             });
-        },
-
-        fetchRemainingCredits: async () => {
-            try {
-                const response = await fetch('/api/messages/remaining');
-                if (!response.ok) throw new Error('Failed to fetch credit info');
-
-                const data = await response.json();
-                set({
-                    creditLimit: {
-                        ...data,
-                        isFetched: true,
-                    },
-                });
-            } catch (error) {
-                console.error('Error fetching remaining credits:', error);
-            }
         },
 
         getPinnedThreads: async () => {
@@ -927,20 +865,12 @@ export const useChatStore = create(
 if (typeof window !== 'undefined') {
     // Initialize store with data from IndexedDB
     loadInitialData().then(
-        ({
-            threads,
-            currentThreadId,
-            chatMode,
-            useWebSearch,
-            showSuggestions,
-            customInstructions,
-        }) => {
+        ({ threads, currentThreadId, chatMode, showSuggestions, customInstructions }) => {
             useChatStore.setState({
                 threads,
                 currentThreadId,
                 currentThread: threads.find(t => t.id === currentThreadId) || threads?.[0],
                 chatMode,
-                useWebSearch,
                 showSuggestions,
                 customInstructions,
             });

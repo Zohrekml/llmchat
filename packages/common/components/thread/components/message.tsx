@@ -6,14 +6,12 @@ import { Button, cn } from '@repo/ui';
 import { IconCheck, IconCopy, IconPencil } from '@tabler/icons-react';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { ImageMessage } from './image-message';
 type MessageProps = {
     message: string;
-    imageAttachment?: string;
     threadItem: ThreadItem;
 };
 
-export const Message = memo(({ message, imageAttachment, threadItem }: MessageProps) => {
+export const Message = memo(({ message, threadItem }: MessageProps) => {
     const [isExpanded, setIsExpanded] = useState(false);
     const messageRef = useRef<HTMLDivElement>(null);
     const [isEditing, setIsEditing] = useState(false);
@@ -37,10 +35,9 @@ export const Message = memo(({ message, imageAttachment, threadItem }: MessagePr
 
     return (
         <div className="flex w-full flex-col items-end gap-2 pt-4">
-            {imageAttachment && <ImageMessage imageAttachment={imageAttachment} />}
             <div
                 className={cn(
-                    'text-foreground bg-tertiary group relative max-w-[80%] overflow-hidden rounded-lg',
+                    'text-foreground bg-message-bubble group relative max-w-[80%] overflow-hidden rounded-lg',
                     isEditing && 'border-hard'
                 )}
             >
@@ -65,7 +62,7 @@ export const Message = memo(({ message, imageAttachment, threadItem }: MessagePr
                                 showExpandButton && 'flex'
                             )}
                         >
-                            <div className="via-tertiary/85 to-tertiary flex w-full items-center justify-end gap-1 bg-gradient-to-b from-transparent p-1.5">
+                            <div className="via-message-bubble/85 to-message-bubble flex w-full items-center justify-end gap-1 bg-gradient-to-b from-transparent p-1.5">
                                 {showExpandButton && (
                                     <Button
                                         variant="secondary"
@@ -147,7 +144,6 @@ export const EditMessage = memo(({ message, onCancel, threadItem, width }: TEdit
 
         const formData = new FormData();
         formData.append('query', query);
-        formData.append('imageAttachment', threadItem.imageAttachment || '');
         const threadItems = await getThreadItems(threadItem.threadId);
 
         handleSubmit({
@@ -155,7 +151,6 @@ export const EditMessage = memo(({ message, onCancel, threadItem, width }: TEdit
             existingThreadItemId: threadItem.id,
             messages: threadItems,
             newChatMode: threadItem.mode,
-            useWebSearch: false, //
         });
     };
 

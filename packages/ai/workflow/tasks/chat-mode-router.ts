@@ -19,13 +19,7 @@ export const modeRoutingTask = createTask<WorkflowEventSchema, WorkflowContextSc
 
         updateStatus('PENDING');
 
-        if (mode === ChatMode.Deep) {
-            redirectTo('refine-query');
-        } else if (mode === ChatMode.Pro) {
-            redirectTo('pro-search');
-        } else {
-            redirectTo('completion');
-        }
+        redirectTo('completion');
     },
     onError: handleError,
 });

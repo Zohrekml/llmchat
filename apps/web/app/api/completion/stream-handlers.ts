@@ -1,9 +1,6 @@
-import { runCareerAdvisorAgent } from '@repo/ai/langgraph';
-import { runWorkflow } from '@repo/ai/workflow';
-import { CHAT_MODE_CREDIT_COSTS, ChatMode } from '@repo/shared/config';
+import { getCareerAdvisorModelName, runCareerAdvisorAgent } from '@repo/ai/langgraph';
 import { logger } from '@repo/shared/logger';
-import { EVENT_TYPES, posthog } from '@repo/shared/posthog';
-import { Geo } from '@vercel/functions';
+import { OnboardingProfile } from '@repo/shared/onboarding';
 import { CompletionRequestType, StreamController } from './types';
 import { sanitizePayloadForJSON } from './utils';
 
@@ -51,8 +48,8 @@ export async function executeStream({
     encoder,
     data,
     abortController,
-    gl,
     userId,
+    userProfile,
     onFinish,
 }: {
     controller: StreamController;
@@ -60,127 +57,45 @@ export async function executeStream({
     data: CompletionRequestType;
     abortController: AbortController;
     userId?: string;
-    gl?: Geo;
+    userProfile?: OnboardingProfile | null;
     onFinish?: () => Promise<void>;
 }): Promise<{ success: boolean } | Response> {
     try {
-        const creditCost = CHAT_MODE_CREDIT_COSTS[data.mode];
-
         const { signal } = abortController;
+        const modelName = getCareerAdvisorModelName();
 
-        // Simple chat modes (no Deep/Pro research, no web search) are handled by the
-        // LangGraph career advisor agent running directly inside this API route.
-        const isSimpleChatMode =
-            data.mode !== ChatMode.Deep && data.mode !== ChatMode.Pro && !data.webSearch;
-
-        if (isSimpleChatMode) {
-            await runCareerAdvisorAgent({
-                messages: data.messages,
-                signal,
-                onUpdate: update => {
-                    sendMessage(controller, encoder, {
-                        type: 'answer',
-                        threadId: data.threadId,
-                        threadItemId: data.threadItemId,
-                        parentThreadItemId: data.parentThreadItemId,
-                        query: data.prompt,
-                        mode: data.mode,
-                        webSearch: false,
-                        showSuggestions: false,
-                        answer: update,
-                    });
-                },
-            });
-
-            sendMessage(controller, encoder, {
-                type: 'status',
-                threadId: data.threadId,
-                threadItemId: data.threadItemId,
-                parentThreadItemId: data.parentThreadItemId,
-                query: data.prompt,
-                mode: data.mode,
-                webSearch: false,
-                showSuggestions: false,
-                status: 'COMPLETED',
-            });
-
-            await onFinish?.();
-
-            sendMessage(controller, encoder, {
-                type: 'done',
-                status: 'complete',
-                threadId: data.threadId,
-                threadItemId: data.threadItemId,
-                parentThreadItemId: data.parentThreadItemId,
-            });
-
-            return { success: true };
-        }
-
-        const workflow = runWorkflow({
-            mode: data.mode,
-            question: data.prompt,
-            threadId: data.threadId,
-            threadItemId: data.threadItemId,
+        await runCareerAdvisorAgent({
             messages: data.messages,
-            customInstructions: data.customInstructions,
-            webSearch: data.webSearch || false,
-            config: {
-                maxIterations: data.maxIterations || 3,
-                signal,
-            },
-            gl,
-            mcpConfig: data.mcpConfig || {},
-            showSuggestions: data.showSuggestions || false,
-            onFinish: onFinish,
-        });
-
-        workflow.onAll((event, payload) => {
-            sendMessage(controller, encoder, {
-                type: event,
-                threadId: data.threadId,
-                threadItemId: data.threadItemId,
-                parentThreadItemId: data.parentThreadItemId,
-                query: data.prompt,
-                mode: data.mode,
-                webSearch: data.webSearch || false,
-                showSuggestions: data.showSuggestions || false,
-                [event]: payload,
-            });
-        });
-
-        if (process.env.NODE_ENV === 'development') {
-            logger.debug('Starting workflow', { threadId: data.threadId });
-        }
-
-        await workflow.start('router', {
-            question: data.prompt,
-        });
-
-        if (process.env.NODE_ENV === 'development') {
-            logger.debug('Workflow completed', { threadId: data.threadId });
-        }
-
-        userId &&
-            posthog.capture({
-                event: EVENT_TYPES.WORKFLOW_SUMMARY,
-                userId,
-                properties: {
-                    userId,
-                    query: data.prompt,
-                    mode: data.mode,
-                    webSearch: data.webSearch || false,
-                    showSuggestions: data.showSuggestions || false,
+            threadId: data.threadId,
+            userProfile,
+            signal,
+            onUpdate: update => {
+                sendMessage(controller, encoder, {
+                    type: 'answer',
                     threadId: data.threadId,
                     threadItemId: data.threadItemId,
                     parentThreadItemId: data.parentThreadItemId,
-                    summary: workflow.getTimingSummary(),
-                },
-            });
+                    query: data.prompt,
+                    mode: data.mode,
+                    model: modelName,
+                    showSuggestions: false,
+                    answer: update,
+                });
+            },
+        });
 
-        console.log('[WORKFLOW SUMMARY]', workflow.getTimingSummary());
+        sendMessage(controller, encoder, {
+            type: 'status',
+            threadId: data.threadId,
+            threadItemId: data.threadItemId,
+            parentThreadItemId: data.parentThreadItemId,
+            query: data.prompt,
+            mode: data.mode,
+            showSuggestions: false,
+            status: 'COMPLETED',
+        });
 
-        posthog.flush();
+        await onFinish?.();
 
         sendMessage(controller, encoder, {
             type: 'done',

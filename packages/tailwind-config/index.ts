@@ -55,6 +55,10 @@ const config: any = {
                     DEFAULT: 'hsl(var(--card))',
                     foreground: 'hsl(var(--card-foreground))',
                 },
+                'message-bubble': {
+                    DEFAULT: 'hsl(var(--message-bubble))',
+                    foreground: 'hsl(var(--foreground))',
+                },
             },
             borderWidth: {
                 DEFAULT: '0.8px',
@@ -66,7 +70,7 @@ const config: any = {
             },
             fontFamily: {
                 mono: ['var(--font-geist-mono)', ...fontFamily.mono],
-                clash: ['var(--font-clash)', ...fontFamily.sans],
+                clash: ['var(--font-clash)', 'var(--font-vazirmatn)', ...fontFamily.sans],
                 sans: ['var(--font-vazirmatn)', 'var(--font-inter)', ...fontFamily.sans],
                 bricolage: ['var(--font-bricolage)', ...fontFamily.sans],
                 vazirmatn: ['var(--font-vazirmatn)', ...fontFamily.sans],

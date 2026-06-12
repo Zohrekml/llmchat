@@ -1,6 +1,4 @@
 export enum ChatMode {
-    Pro = 'pro',
-    Deep = 'deep',
     O4_Mini = 'o4-mini',
     GPT_4_1 = 'gpt-4.1',
     GPT_4_1_Mini = 'gpt-4.1-mini',
@@ -16,95 +14,59 @@ export enum ChatMode {
 export const ChatModeConfig: Record<
     ChatMode,
     {
-        webSearch: boolean;
-        imageUpload: boolean;
         retry: boolean;
         isNew?: boolean;
         isAuthRequired?: boolean;
     }
 > = {
-    [ChatMode.Deep]: {
-        webSearch: false,
-        imageUpload: false,
-        retry: false,
-        isAuthRequired: true,
-    },
-    [ChatMode.Pro]: {
-        webSearch: false,
-        imageUpload: false,
-        retry: false,
-        isAuthRequired: true,
-    },
     [ChatMode.GPT_4_1]: {
-        webSearch: true,
-        imageUpload: true,
         retry: true,
         isNew: true,
         isAuthRequired: true,
     },
     [ChatMode.GPT_4_1_Mini]: {
-        webSearch: true,
-        imageUpload: true,
         retry: true,
         isNew: true,
         isAuthRequired: true,
     },
     [ChatMode.GPT_4_1_Nano]: {
-        webSearch: true,
-        imageUpload: true,
         retry: true,
         isNew: true,
         isAuthRequired: false,
     },
     [ChatMode.LLAMA_4_SCOUT]: {
-        webSearch: true,
-        imageUpload: true,
         retry: true,
         isNew: true,
         isAuthRequired: false,
     },
     [ChatMode.O4_Mini]: {
-        webSearch: true,
-        imageUpload: false,
         retry: true,
         isNew: true,
         isAuthRequired: true,
     },
     [ChatMode.GPT_4o_Mini]: {
-        webSearch: true,
-        imageUpload: true,
         retry: true,
         isAuthRequired: false,
     },
     [ChatMode.CLAUDE_3_5_SONNET]: {
-        webSearch: true,
-        imageUpload: true,
         retry: true,
         isAuthRequired: true,
     },
     [ChatMode.CLAUDE_3_7_SONNET]: {
-        webSearch: true,
-        imageUpload: true,
         retry: true,
         isAuthRequired: true,
     },
     [ChatMode.GEMINI_2_FLASH]: {
-        webSearch: true,
-        imageUpload: true,
         retry: true,
         isAuthRequired: false,
     },
     [ChatMode.DEEPSEEK_R1]: {
-        webSearch: true,
-        imageUpload: false,
         retry: true,
         isAuthRequired: true,
     },
 };
 
 export const CHAT_MODE_CREDIT_COSTS = {
-    [ChatMode.Deep]: 10,
-    [ChatMode.Pro]: 5,
     [ChatMode.LLAMA_4_SCOUT]: 1,
     [ChatMode.GPT_4o_Mini]: 1,
     [ChatMode.GPT_4_1]: 5,
@@ -119,10 +81,6 @@ export const CHAT_MODE_CREDIT_COSTS = {
 
 export const getChatModeName = (mode: ChatMode) => {
     switch (mode) {
-        case ChatMode.Deep:
-            return 'Deep Research';
-        case ChatMode.Pro:
-            return 'Pro Search';
         case ChatMode.GPT_4_1:
             return 'GPT 4.1';
         case ChatMode.GPT_4_1_Mini:

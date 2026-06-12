@@ -6,9 +6,7 @@ export type ApiKeys = {
     OPENAI_API_KEY?: string;
     ANTHROPIC_API_KEY?: string;
     GEMINI_API_KEY?: string;
-    JINA_API_KEY?: string;
     FIREWORKS_API_KEY?: string;
-    SERPER_API_KEY?: string;
 };
 
 type ApiKeysState = {

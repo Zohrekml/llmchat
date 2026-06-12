@@ -1,3 +1,5 @@
+import { OnboardingProfile } from '@repo/shared/onboarding';
+
 export const CAREER_ADVISOR_SYSTEM_PROMPT = `شما یک مشاور مسیر شغلی برای دانشجوها و فارغ‌التحصیلان رشته کامپیوتر و علاقه‌مندان به برنامه‌نویسی هستید. همیشه به زبان فارسی، صمیمی و حرفه‌ای صحبت کنید.
 
 ═══ قانون طلایی: اول بشناس، بعد راهنمایی کن ═══
@@ -13,3 +15,23 @@ export const CAREER_ADVISOR_SYSTEM_PROMPT = `شما یک مشاور مسیر ش�
 
 ═══ محدوده کاری ═══
 فقط درباره مسیر شغلی، یادگیری، و توسعه حرفه‌ای در حوزه فناوری و برنامه‌نویسی صحبت کن. اگر موضوع خارج از این حوزه بود، مودبانه گفتگو را به موضوع اصلی برگردان.`;
+
+/**
+ * Appends the onboarding profile (collected once, before the first message) to the
+ * system prompt so the agent already knows the user's background and doesn't have to
+ * re-ask the same questions.
+ */
+export const buildCareerAdvisorSystemPrompt = (userProfile?: OnboardingProfile | null) => {
+    if (!userProfile) {
+        return CAREER_ADVISOR_SYSTEM_PROMPT;
+    }
+
+    const profileContext = `═══ اطلاعات کاربر (از آنبوردینگ) ═══
+مقطع تحصیلی: ${userProfile.educationLevel}
+حوزه‌ی علاقه: ${userProfile.fieldOfInterest}
+هدف شغلی: ${userProfile.careerGoal}
+
+این اطلاعات را در نظر بگیر و توصیه‌هایت را متناسب با آن‌ها شخصی‌سازی کن. دوباره این سؤال‌ها را از کاربر نپرس، مگر اینکه خودش بخواهد به‌روزشان کند.`;
+
+    return `${CAREER_ADVISOR_SYSTEM_PROMPT}\n\n${profileContext}`;
+};

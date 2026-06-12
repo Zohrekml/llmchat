@@ -75,11 +75,7 @@ export const ThreadItem = memo(
                 <div className="w-full" ref={inViewRef} id={`thread-item-${threadItem.id}`}>
                     <div className={cn('flex w-full flex-col items-start gap-3 pt-4')}>
                         {threadItem.query && (
-                            <Message
-                                message={threadItem.query}
-                                imageAttachment={threadItem?.imageAttachment}
-                                threadItem={threadItem}
-                            />
+                            <Message message={threadItem.query} threadItem={threadItem} />
                         )}
 
                         <div className="text-muted-foreground flex flex-row items-center gap-1.5 text-xs font-medium">

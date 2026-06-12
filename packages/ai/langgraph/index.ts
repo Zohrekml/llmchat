@@ -1,6 +1,10 @@
 import { AIMessage, BaseMessage, HumanMessage } from '@langchain/core/messages';
+import { OnboardingProfile } from '@repo/shared/onboarding';
 import { CoreMessage } from 'ai';
+import { getCheckpointer } from './checkpointer';
 import { buildCareerAdvisorGraph } from './graph';
+
+export { getCareerAdvisorModelName } from './model';
 
 export type CareerAdvisorUpdate =
     | { text: string; status: 'PENDING' }
@@ -25,24 +29,34 @@ const toLangChainMessages = (messages: CoreMessage[]): BaseMessage[] => {
  * Runs the LangGraph career advisor agent and streams the answer token-by-token.
  * `onUpdate` is called with incremental text deltas, then once with the full answer.
  * Returns the full answer text.
+ *
+ * Conversation history is persisted per `threadId` via the LangGraph checkpointer
+ * (Redis when available, in-memory otherwise), so only the latest message needs to
+ * be sent to the graph - earlier turns are restored from the checkpoint.
  */
 export const runCareerAdvisorAgent = async ({
     messages,
+    threadId,
+    userProfile,
     signal,
     onUpdate,
 }: {
     messages: CoreMessage[];
+    threadId: string;
+    userProfile?: OnboardingProfile | null;
     signal?: AbortSignal;
     onUpdate: (update: CareerAdvisorUpdate) => void;
 }): Promise<string> => {
-    const graph = buildCareerAdvisorGraph();
+    const checkpointer = await getCheckpointer();
+    const graph = buildCareerAdvisorGraph(checkpointer, userProfile);
     const lcMessages = toLangChainMessages(messages);
+    const latestMessage = lcMessages.at(-1);
 
     let fullText = '';
 
     const stream = await graph.stream(
-        { messages: lcMessages },
-        { streamMode: 'messages', signal }
+        { messages: latestMessage ? [latestMessage] : [] },
+        { streamMode: 'messages', signal, configurable: { thread_id: threadId } }
     );
 
     for await (const [chunk] of stream) {

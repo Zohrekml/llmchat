@@ -1,19 +1,22 @@
 import { SystemMessage } from '@langchain/core/messages';
+import type { BaseCheckpointSaver } from '@langchain/langgraph';
 import { END, MessagesAnnotation, START, StateGraph } from '@langchain/langgraph';
+import { OnboardingProfile } from '@repo/shared/onboarding';
 import { getCareerAdvisorModel } from './model';
-import { CAREER_ADVISOR_SYSTEM_PROMPT } from './prompt';
+import { buildCareerAdvisorSystemPrompt } from './prompt';
 
-// NOTE: no tools are bound yet. When web search / Redis memory are added later,
+// NOTE: no tools are bound yet. When web search is added later,
 // bind tools to the model here, add a ToolNode, and route 'agent' -> 'tools' -> 'agent'
 // based on whether the model response contains tool calls (instead of always going to END).
-export const buildCareerAdvisorGraph = () => {
+export const buildCareerAdvisorGraph = (
+    checkpointer?: BaseCheckpointSaver,
+    userProfile?: OnboardingProfile | null
+) => {
     const model = getCareerAdvisorModel();
+    const systemPrompt = buildCareerAdvisorSystemPrompt(userProfile);
 
     const callModel = async (state: typeof MessagesAnnotation.State) => {
-        const response = await model.invoke([
-            new SystemMessage(CAREER_ADVISOR_SYSTEM_PROMPT),
-            ...state.messages,
-        ]);
+        const response = await model.invoke([new SystemMessage(systemPrompt), ...state.messages]);
         return { messages: [response] };
     };
 
@@ -21,5 +24,5 @@ export const buildCareerAdvisorGraph = () => {
         .addNode('agent', callModel)
         .addEdge(START, 'agent')
         .addEdge('agent', END)
-        .compile();
+        .compile({ checkpointer });
 };

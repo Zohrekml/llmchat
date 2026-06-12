@@ -1,11 +1,11 @@
-import { useAuth, useUser } from '@clerk/nextjs';
+import { useAuth } from '@clerk/nextjs';
 import { useWorkflowWorker } from '@repo/ai/worker';
 import { ChatMode, ChatModeConfig } from '@repo/shared/config';
 import { ThreadItem } from '@repo/shared/types';
 import { buildCoreMessagesFromThreadItems, plausible } from '@repo/shared/utils';
 import { nanoid } from 'nanoid';
 import { useParams, useRouter } from 'next/navigation';
-import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo } from 'react';
+import { createContext, ReactNode, useCallback, useContext, useMemo } from 'react';
 import { useApiKeysStore, useAppStore, useChatStore, useMcpToolsStore } from '../store';
 
 export type AgentContextType = {
@@ -16,7 +16,6 @@ export type AgentContextType = {
         existingThreadItemId?: string;
         newChatMode?: string;
         messages?: ThreadItem[];
-        useWebSearch?: boolean;
         showSuggestions?: boolean;
     }) => Promise<void>;
     updateContext: (threadId: string, data: any) => void;
@@ -27,7 +26,6 @@ const AgentContext = createContext<AgentContextType | undefined>(undefined);
 export const AgentProvider = ({ children }: { children: ReactNode }) => {
     const { threadId: currentThreadId } = useParams();
     const { isSignedIn } = useAuth();
-    const { user } = useUser();
 
     const {
         updateThreadItem,
@@ -38,7 +36,6 @@ export const AgentProvider = ({ children }: { children: ReactNode }) => {
         setCurrentSources,
         updateThread,
         chatMode,
-        fetchRemainingCredits,
         customInstructions,
     } = useChatStore(state => ({
         updateThreadItem: state.updateThreadItem,
@@ -49,7 +46,6 @@ export const AgentProvider = ({ children }: { children: ReactNode }) => {
         setCurrentSources: state.setCurrentSources,
         updateThread: state.updateThread,
         chatMode: state.chatMode,
-        fetchRemainingCredits: state.fetchRemainingCredits,
         customInstructions: state.customInstructions,
     }));
     const { push } = useRouter();
@@ -58,11 +54,6 @@ export const AgentProvider = ({ children }: { children: ReactNode }) => {
     const apiKeys = useApiKeysStore(state => state.getAllKeys);
     const hasApiKeyForChatMode = useApiKeysStore(state => state.hasApiKeyForChatMode);
     const setShowSignInModal = useAppStore(state => state.setShowSignInModal);
-
-    // Fetch remaining credits when user changes
-    useEffect(() => {
-        fetchRemainingCredits();
-    }, [user?.id, fetchRemainingCredits]);
 
     // In-memory store for thread items
     const threadItemMap = useMemo(() => new Map<string, ThreadItem>(), []);
@@ -102,6 +93,7 @@ export const AgentProvider = ({ children }: { children: ReactNode }) => {
                 ...prevItem,
                 query: eventData?.query || prevItem.query || '',
                 mode: eventData?.mode || prevItem.mode,
+                modelName: eventData?.model || prevItem.modelName,
                 threadId,
                 parentId: parentThreadItemId || prevItem.parentId,
                 id: threadItemId,
@@ -144,13 +136,12 @@ export const AgentProvider = ({ children }: { children: ReactNode }) => {
 
                 if (data.type === 'done') {
                     setIsGenerating(false);
-                    setTimeout(fetchRemainingCredits, 1000);
                     if (data?.threadItemId) {
                         threadItemMap.delete(data.threadItemId);
                     }
                 }
             },
-            [handleThreadItemUpdate, setIsGenerating, fetchRemainingCredits, threadItemMap]
+            [handleThreadItemUpdate, setIsGenerating, threadItemMap]
         )
     );
 
@@ -265,7 +256,6 @@ export const AgentProvider = ({ children }: { children: ReactNode }) => {
                                             eventCount,
                                             `Stream duration: ${streamDuration.toFixed(2)}ms`
                                         );
-                                        setTimeout(fetchRemainingCredits, 1000);
                                         if (data.threadItemId) {
                                             threadItemMap.delete(data.threadItemId);
                                         }
@@ -327,7 +317,6 @@ export const AgentProvider = ({ children }: { children: ReactNode }) => {
             setIsGenerating,
             updateThreadItem,
             handleThreadItemUpdate,
-            fetchRemainingCredits,
             EVENT_TYPES,
             threadItemMap,
         ]
@@ -340,7 +329,6 @@ export const AgentProvider = ({ children }: { children: ReactNode }) => {
             existingThreadItemId,
             newChatMode,
             messages,
-            useWebSearch,
             showSuggestions,
         }: {
             formData: FormData;
@@ -348,7 +336,6 @@ export const AgentProvider = ({ children }: { children: ReactNode }) => {
             existingThreadItemId?: string;
             newChatMode?: string;
             messages?: ThreadItem[];
-            useWebSearch?: boolean;
             showSuggestions?: boolean;
         }) => {
             const mode = (newChatMode || chatMode) as ChatMode;
@@ -369,7 +356,6 @@ export const AgentProvider = ({ children }: { children: ReactNode }) => {
 
             const optimisticAiThreadItemId = existingThreadItemId || nanoid();
             const query = formData.get('query') as string;
-            const imageAttachment = formData.get('imageAttachment') as string;
 
             const aiThreadItem: ThreadItem = {
                 id: optimisticAiThreadItemId,
@@ -378,7 +364,6 @@ export const AgentProvider = ({ children }: { children: ReactNode }) => {
                 status: 'QUEUED',
                 threadId,
                 query,
-                imageAttachment,
                 mode,
             };
 
@@ -397,7 +382,6 @@ export const AgentProvider = ({ children }: { children: ReactNode }) => {
             const coreMessages = buildCoreMessagesFromThreadItems({
                 messages: messages || [],
                 query,
-                imageAttachment,
             });
 
             if (hasApiKeyForChatMode(mode)) {
@@ -433,7 +417,6 @@ export const AgentProvider = ({ children }: { children: ReactNode }) => {
                     threadItemId: optimisticAiThreadItemId,
                     customInstructions,
                     parentThreadItemId: '',
-                    webSearch: useWebSearch,
                     showSuggestions: showSuggestions ?? true,
                 });
             }

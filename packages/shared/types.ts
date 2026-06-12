@@ -73,12 +73,12 @@ export type ThreadItem = {
     threadId: string;
     metadata?: Record<string, any>;
     mode: ChatMode;
+    modelName?: string;
     error?: string;
     suggestions?: string[];
     persistToDB?: boolean;
     sources?: Source[];
     object?: Record<string, any>;
-    imageAttachment?: string;
 };
 
 export type MessageGroup = {

@@ -18,8 +18,8 @@
         --vaul-overlay-background-start: transparent;
         --vaul-overlay-background-end: rgba(0, 0, 0, 0.4);
 
-        --background: 32 45% 94%;
-        --foreground: 24 28% 10%;
+        --background: 43 30% 95%;
+        --foreground: 169 15% 14%;
 
         --secondary: 180 0% 98%;
         --secondary-foreground: 180 0% 4%;
@@ -31,28 +31,30 @@
         --quaternary-foreground: 180 0% 10%;
 
         --card: 0 0% 100%;
-        --card-foreground: 20 15% 10%;
+        --card-foreground: 169 15% 14%;
 
         --popover: 180 0% 99.5%;
         --popover-foreground: 180 0% 2%;
 
-        --brand: 22 72% 57%;
+        --brand: 177 71% 27%;
         --brand-foreground: 0 0% 100%;
 
-        --accent: 164 70% 33%;
-        --accent-foreground: 164 70% 96%;
+        --accent: 17 70% 59%;
+        --accent-foreground: 17 70% 15%;
 
-        --muted: 35 37% 90%;
-        --muted-foreground: 28 16% 33%;
+        --muted: 43 30% 90%;
+        --muted-foreground: 166 6% 39%;
 
         --destructive: 0 84% 60%;
         --destructive-foreground: 40 30% 98%;
 
-        --border: 33 30% 87%;
+        --border: 40 19% 88%;
         --soft: 180 0% 92%;
         --hard: 180 0% 78%;
         --input: 180 0% 85%;
-        --ring: 22 72% 57%;
+        --ring: 177 71% 27%;
+
+        --message-bubble: 168 25% 92%;
 
         --radius: 0.5rem;
 
@@ -69,8 +71,8 @@
         --vaul-overlay-background-start: transparent;
         --vaul-overlay-background-end: rgba(0, 0, 0, 0.4);
 
-        --background: 22 17% 9%;
-        --foreground: 30 45% 94%;
+        --background: 190 13% 9%;
+        --foreground: 90 9% 91%;
 
         --secondary: 180 0% 8%;
         --secondary-foreground: 180 0% 98%;
@@ -81,29 +83,31 @@
         --quaternary: 180 0% 2%;
         --quaternary-foreground: 180 0% 98%;
 
-        --card: 25 20% 12%;
-        --card-foreground: 30 45% 94%;
+        --card: 193 13% 13%;
+        --card-foreground: 90 9% 91%;
 
         --popover: 180 0% 4%;
         --popover-foreground: 180 0% 96%;
 
-        --brand: 21 77% 60%;
-        --brand-foreground: 0 0% 100%;
+        --brand: 174 52% 43%;
+        --brand-foreground: 171 68% 7%;
 
-        --accent: 164 70% 33%;
-        --accent-foreground: 164 70% 96%;
+        --accent: 20 73% 63%;
+        --accent-foreground: 20 73% 12%;
 
-        --muted: 24 22% 14%;
-        --muted-foreground: 31 22% 72%;
+        --muted: 190 13% 14%;
+        --muted-foreground: 160 5% 63%;
 
         --destructive: 0 84% 60%;
         --destructive-foreground: 40 30% 98%;
 
-        --border: 26 25% 18%;
+        --border: 191 11% 19%;
         --soft: 180 0% 8%;
         --hard: 180 0% 22%;
         --input: 180 0% 16%;
-        --ring: 21 77% 60%;
+        --ring: 174 52% 43%;
+
+        --message-bubble: 171 26% 14%;
 
         --radius: 0.5rem;
 

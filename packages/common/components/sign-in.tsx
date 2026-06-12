@@ -271,7 +271,7 @@ export const CustomSignIn = ({
         return (
             <div className="flex w-[300px] flex-col items-center gap-4">
                 <div className="flex flex-col items-center gap-1">
-                    <h2 className="font-clash text-foreground !text-brand text-center text-[24px] font-semibold leading-tight">
+                    <h2 className="font-vazirmatn text-foreground !text-brand text-center text-[24px] font-semibold leading-tight">
                         ایمیل خود را بررسی کنید
                     </h2>
                     <p className="text-muted-foreground text-center text-sm">

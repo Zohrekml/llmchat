@@ -1,11 +1,5 @@
 'use client';
 import { useAuth } from '@clerk/nextjs';
-import {
-    ImageAttachment,
-    ImageDropzoneRoot,
-    MessagesRemainingBadge,
-} from '@repo/common/components';
-import { useImageAttachment } from '@repo/common/hooks';
 import { ChatModeConfig } from '@repo/shared/config';
 import { cn, Flex } from '@repo/ui';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -15,11 +9,12 @@ import { v4 as uuidv4 } from 'uuid';
 import { useShallow } from 'zustand/react/shallow';
 import { useAgentStream } from '../../hooks/agent-provider';
 import { useChatEditor } from '../../hooks/use-editor';
+import { useOnboarding } from '../../hooks/use-onboarding';
 import { useChatStore } from '../../store';
+import { OnboardingFlow } from '../onboarding/onboarding-flow';
 import { QuickActions } from '../quick-actions';
-import { ChatModeButton, GeneratingStatus, SendStopButton, WebSearchButton } from './chat-actions';
+import { GeneratingStatus, SendStopButton } from './chat-actions';
 import { ChatEditor } from './chat-editor';
-import { ImageUpload } from './image-upload';
 import { ResumeUpload } from './resume-upload';
 
 export const ChatInput = ({
@@ -55,16 +50,16 @@ export const ChatInput = ({
     const threadItemsLength = useChatStore(useShallow(state => state.threadItems.length));
     const { handleSubmit } = useAgentStream();
     const createThread = useChatStore(state => state.createThread);
-    const useWebSearch = useChatStore(state => state.useWebSearch);
     const isGenerating = useChatStore(state => state.isGenerating);
     const isChatPage = usePathname().startsWith('/chat');
-    const imageAttachment = useChatStore(state => state.imageAttachment);
-    const clearImageAttachment = useChatStore(state => state.clearImageAttachment);
     const stopGeneration = useChatStore(state => state.stopGeneration);
     const hasTextInput = !!editor?.getText();
-    const { dropzonProps, handleImageUpload } = useImageAttachment();
     const { push } = useRouter();
     const chatMode = useChatStore(state => state.chatMode);
+    const { status: onboardingStatus, completeOnboarding, skipOnboarding } = useOnboarding();
+    const [onboardingDismissed, setOnboardingDismissed] = React.useState(false);
+    const showOnboarding =
+        !currentThreadId && onboardingStatus === 'needed' && !onboardingDismissed;
     const sendMessage = async (overrideQuery?: string) => {
         if (
             !isSignedIn &&
@@ -94,7 +89,6 @@ export const ChatInput = ({
         // First submit the message
         const formData = new FormData();
         formData.append('query', query);
-        imageAttachment?.base64 && formData.append('imageAttachment', imageAttachment?.base64);
         const threadItems = currentThreadId ? await getThreadItems(currentThreadId.toString()) : [];
 
         console.log('threadItems', threadItems);
@@ -105,11 +99,9 @@ export const ChatInput = ({
             messages: threadItems.sort(
                 (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
             ),
-            useWebSearch,
         });
         window.localStorage.removeItem('draft-message');
         editor?.commands.clearContent();
-        clearImageAttachment();
     };
 
     const renderChatInput = () => (
@@ -127,28 +119,26 @@ export const ChatInput = ({
                         'bg-background border-hard/50 shadow-subtle-sm relative z-10 w-full rounded-xl border'
                     )}
                 >
-                    <ImageDropzoneRoot dropzoneProps={dropzonProps}>
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ duration: 0.15 }}
-                            className="flex w-full flex-shrink-0 overflow-hidden rounded-lg"
-                        >
-                            {editor?.isEditable ? (
-                                <motion.div
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 1 }}
-                                    transition={{ duration: 0.15, ease: 'easeOut' }}
-                                    className="w-full"
-                                >
-                                    <ImageAttachment />
-                                    <Flex className="flex w-full flex-row items-end gap-0">
-                                        <ChatEditor
-                                            sendMessage={sendMessage}
-                                            editor={editor}
-                                            className="px-3 pt-3"
-                                        />
-                                    </Flex>
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.15 }}
+                        className="flex w-full flex-shrink-0 overflow-hidden rounded-lg"
+                    >
+                        {editor?.isEditable ? (
+                            <motion.div
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{ duration: 0.15, ease: 'easeOut' }}
+                                className="w-full"
+                            >
+                                <Flex className="flex w-full flex-row items-end gap-0">
+                                    <ChatEditor
+                                        sendMessage={sendMessage}
+                                        editor={editor}
+                                        className="px-3 pt-3"
+                                    />
+                                </Flex>
 
                                     <Flex
                                         className="border-border w-full gap-0 border-t border-dashed px-2 py-2"
@@ -160,17 +150,8 @@ export const ChatInput = ({
                                             <GeneratingStatus />
                                         ) : (
                                             <Flex gap="xs" items="center" className="shrink-0">
-                                                <ChatModeButton />
                                                 {/* <AttachmentButton /> */}
-                                                <WebSearchButton />
                                                 {/* <ToolsMenu /> */}
-                                                <ImageUpload
-                                                    id="image-attachment"
-                                                    label="تصویر"
-                                                    tooltip="پیوست تصویر"
-                                                    showIcon={true}
-                                                    handleImageUpload={handleImageUpload}
-                                                />
                                                 <ResumeUpload
                                                     id="resume-upload"
                                                     onExtracted={resumeText =>
@@ -205,10 +186,8 @@ export const ChatInput = ({
                                 </motion.div>
                             )}
                         </motion.div>
-                    </ImageDropzoneRoot>
                 </Flex>
             </motion.div>
-            <MessagesRemainingBadge key="remaining-messages" />
         </AnimatePresence>
     );
 
@@ -265,8 +244,23 @@ export const ChatInput = ({
                         </motion.div>
                     )}
 
+                    {showOnboarding && (
+                        <OnboardingFlow
+                            onAnswered={profile => {
+                                completeOnboarding(profile);
+                                setOnboardingDismissed(true);
+                            }}
+                            onSkip={() => {
+                                skipOnboarding();
+                                setOnboardingDismissed(true);
+                            }}
+                        />
+                    )}
+
                     {renderChatBottom()}
-                    {!currentThreadId && showGreeting && <QuickActions sendMessage={sendMessage} />}
+                    {!currentThreadId && showGreeting && (
+                        <QuickActions sendMessage={sendMessage} />
+                    )}
 
                     {/* <ChatFooter /> */}
                 </Flex>

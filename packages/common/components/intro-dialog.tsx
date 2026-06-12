@@ -82,7 +82,7 @@ export const IntroDialog = () => {
                             )}
                         >
                             <Logo className="text-brand size-5" />
-                            <p className="font-clash text-foreground text-lg font-bold tracking-wide">
+                            <p className="font-vazirmatn text-foreground text-lg font-bold tracking-wide">
                                 هم‌مسیر
                             </p>
                             <Badge variant="secondary" className="bg-brand/10 text-brand rounded-full">

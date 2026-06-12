@@ -1,19 +1,17 @@
 'use client';
 import { useMcpToolsStore } from '@repo/common/store';
-import { Alert, AlertDescription, DialogFooter } from '@repo/ui';
+import { DialogFooter } from '@repo/ui';
 import { Button } from '@repo/ui/src/components/button';
-import { IconBolt, IconBoltFilled, IconKey, IconSettings2, IconTrash } from '@tabler/icons-react';
+import { IconSettings2, IconTrash } from '@tabler/icons-react';
 
 import { Badge, Dialog, DialogContent, Input } from '@repo/ui';
 
 import { useChatEditor } from '@repo/common/hooks';
-import moment from 'moment';
 import { useState } from 'react';
-import { ApiKeys, useApiKeysStore } from '../store/api-keys.store';
 import { SETTING_TABS, useAppStore } from '../store/app.store';
 import { useChatStore } from '../store/chat.store';
 import { ChatEditor } from './chat-input';
-import { BYOKIcon, ToolIcon } from './icons';
+import { ToolIcon } from './icons';
 
 export const SettingsModal = () => {
     const isSettingOpen = useAppStore(state => state.isSettingsOpen);
@@ -27,18 +25,6 @@ export const SettingsModal = () => {
             title: 'سفارشی‌سازی',
             key: SETTING_TABS.PERSONALIZATION,
             component: <PersonalizationSettings />,
-        },
-        {
-            icon: <IconBolt size={16} strokeWidth={2} className="text-muted-foreground" />,
-            title: 'مصرف',
-            key: SETTING_TABS.CREDITS,
-            component: <CreditsSettings />,
-        },
-        {
-            icon: <IconKey size={16} strokeWidth={2} className="text-muted-foreground" />,
-            title: 'کلیدهای API',
-            key: SETTING_TABS.API_KEYS,
-            component: <ApiKeySettings />,
         },
         // {
         //     title: 'MCP Tools',
@@ -286,175 +272,6 @@ const AddToolDialog = ({ isOpen, onOpenChange, onAddTool }: AddToolDialogProps) 
                 </DialogFooter>
             </DialogContent>
         </Dialog>
-    );
-};
-
-export const ApiKeySettings = () => {
-    const apiKeys = useApiKeysStore(state => state.getAllKeys());
-    const setApiKey = useApiKeysStore(state => state.setKey);
-    const [isEditing, setIsEditing] = useState<string | null>(null);
-
-    const apiKeyList = [
-        {
-            name: 'OpenAI',
-            key: 'OPENAI_API_KEY' as keyof ApiKeys,
-            value: apiKeys.OPENAI_API_KEY,
-            url: 'https://platform.openai.com/api-keys',
-        },
-        {
-            name: 'Anthropic',
-            key: 'ANTHROPIC_API_KEY' as keyof ApiKeys,
-            value: apiKeys.ANTHROPIC_API_KEY,
-            url: 'https://console.anthropic.com/settings/keys',
-        },
-        {
-            name: 'Google Gemini',
-            key: 'GEMINI_API_KEY' as keyof ApiKeys,
-            value: apiKeys.GEMINI_API_KEY,
-            url: 'https://ai.google.dev/api',
-        },
-    ];
-
-    const validateApiKey = (apiKey: string, provider: string) => {
-        // Validation logic will be implemented later
-        console.log(`Validating ${provider} API key: ${apiKey}`);
-        return true;
-    };
-
-    const handleSave = (keyName: keyof ApiKeys, value: string) => {
-        setApiKey(keyName, value);
-        setIsEditing(null);
-    };
-
-    const getMaskedKey = (key: string) => {
-        if (!key) return '';
-        return '****************' + key.slice(-4);
-    };
-
-    return (
-        <div className="flex flex-col gap-6">
-            <div className="flex flex-col">
-                <h2 className="flex items-center gap-1 text-base font-semibold">
-                    کلیدهای API <BYOKIcon />
-                </h2>
-
-                <p className="text-muted-foreground text-xs">
-                    به‌طور پیش‌فرض، کلید API شما به‌صورت محلی در مرورگرتان ذخیره می‌شود و هرگز به جای
-                    دیگری ارسال نمی‌شود.
-                </p>
-            </div>
-
-            {apiKeyList.map(apiKey => (
-                <div key={apiKey.key} className="flex flex-col gap-2">
-                    <div className="flex items-center gap-2">
-                        <span className="text-sm font-medium">کلید API {apiKey.name}:</span>
-                        <a
-                            href={apiKey.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-sm text-blue-400 underline-offset-2 hover:underline"
-                        >
-                            (دریافت کلید API از اینجا)
-                        </a>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                        {isEditing === apiKey.key ? (
-                            <>
-                                <div className="flex-1">
-                                    <Input
-                                        value={apiKey.value || ''}
-                                        placeholder={`کلید API ${apiKey.name} را وارد کنید`}
-                                        onChange={e => setApiKey(apiKey.key, e.target.value)}
-                                    />
-                                </div>
-                                <Button
-                                    variant="default"
-                                    size="sm"
-                                    onClick={() => handleSave(apiKey.key, apiKey.value || '')}
-                                >
-                                    <span className="flex items-center gap-1">✓ ذخیره</span>
-                                </Button>
-                            </>
-                        ) : (
-                            <>
-                                <div className="flex flex-1 items-center gap-2 rounded-md border px-3 py-1.5">
-                                    {apiKey.value ? (
-                                        <span className="flex-1">{getMaskedKey(apiKey.value)}</span>
-                                    ) : (
-                                        <span className="text-muted-foreground flex-1 text-sm">
-                                            کلید APIای تنظیم نشده است
-                                        </span>
-                                    )}
-                                </div>
-                                <Button
-                                    variant={'bordered'}
-                                    size="sm"
-                                    onClick={() => setIsEditing(apiKey.key)}
-                                >
-                                    {apiKey.value ? 'تغییر کلید' : 'افزودن کلید'}
-                                </Button>
-                            </>
-                        )}
-                    </div>
-                </div>
-            ))}
-        </div>
-    );
-};
-
-export const CreditsSettings = () => {
-    const remainingCredits = useChatStore(state => state.creditLimit.remaining);
-    const maxLimit = useChatStore(state => state.creditLimit.maxLimit);
-    const resetDate = useChatStore(state => state.creditLimit.reset);
-
-    const info = [
-        {
-            title: 'پلن',
-            value: (
-                <Badge variant="secondary" className="bg-brand/10 text-brand rounded-full">
-                    <span className="text-xs font-medium">رایگان</span>
-                </Badge>
-            ),
-        },
-        {
-            title: 'اعتبار',
-            value: (
-                <div className="flex h-7 flex-row items-center gap-1 rounded-full py-1">
-                    <IconBoltFilled size={14} strokeWidth={2} className="text-brand" />
-                    <span className="text-brand text-sm font-medium">{remainingCredits}</span>
-                    <span className="text-brand text-sm opacity-50">/</span>
-                    <span className="text-brand text-sm opacity-50">{maxLimit}</span>
-                </div>
-            ),
-        },
-        {
-            title: 'بازنشانی بعدی',
-            value: moment(resetDate).fromNow(),
-        },
-    ];
-
-    return (
-        <div className="flex flex-col gap-6">
-            <div className="flex flex-col items-start gap-2">
-                <h2 className="flex items-center gap-1 text-base font-medium">اعتبار مصرفی</h2>
-                <Alert variant="info" className="w-full">
-                    <AlertDescription className="text-muted-foreground/70 text-sm leading-tight">
-                        هر روز مقداری اعتبار رایگان دریافت می‌کنید. پس از اتمام اعتبار، می‌توانید
-                        با استفاده از کلیدهای API شخصی خود به کار ادامه دهید.
-                    </AlertDescription>
-                </Alert>
-
-                <div className="divide-border flex w-full flex-col gap-1 divide-y">
-                    {info.map(item => (
-                        <div key={item.title} className="flex flex-row justify-between gap-1 py-4">
-                            <span className="text-muted-foreground text-sm">{item.title}</span>
-                            <span className="text-sm font-medium">{item.value}</span>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </div>
     );
 };
 

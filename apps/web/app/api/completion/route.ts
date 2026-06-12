@@ -1,6 +1,7 @@
 import { auth } from '@clerk/nextjs/server';
 import { CHAT_MODE_CREDIT_COSTS, ChatModeConfig } from '@repo/shared/config';
-import { Geo, geolocation } from '@vercel/functions';
+import { onboardingKvKey, OnboardingProfile } from '@repo/shared/onboarding';
+import { kv } from '@vercel/kv';
 import { NextRequest } from 'next/server';
 import {
     DAILY_CREDITS_AUTH,
@@ -84,16 +85,19 @@ export async function POST(request: NextRequest) {
             abortController.abort();
         });
 
-        const gl = geolocation(request);
-
-        console.log('gl', gl);
+        let userProfile: OnboardingProfile | null = null;
+        try {
+            userProfile = (await kv.get(onboardingKvKey(userId ?? ip))) as OnboardingProfile | null;
+        } catch (error) {
+            console.error('Failed to read onboarding profile:', error);
+        }
 
         const stream = createCompletionStream({
             data,
             userId,
             ip,
+            userProfile,
             abortController,
-            gl,
         });
 
         return new Response(stream, { headers: enhancedHeaders });
@@ -110,14 +114,14 @@ function createCompletionStream({
     data,
     userId,
     ip,
+    userProfile,
     abortController,
-    gl,
 }: {
     data: any;
     userId?: string;
     ip?: string;
+    userProfile?: OnboardingProfile | null;
     abortController: AbortController;
-    gl: Geo;
 }) {
     const encoder = new TextEncoder();
 
@@ -135,8 +139,8 @@ function createCompletionStream({
                     encoder,
                     data,
                     abortController,
-                    gl,
                     userId: userId ?? undefined,
+                    userProfile,
                     onFinish: async () => {
                         // if (process.env.NODE_ENV === 'development') {
                         //     return;

@@ -1,4 +1,3 @@
-import { ChatMode } from '@repo/shared/config';
 import { runWorkflow } from '../workflow/flow';
 // Create context for the worker
 const ctx: Worker = self as any;
@@ -52,8 +51,6 @@ ctx.addEventListener('message', async (event: MessageEvent) => {
                     together: apiKeys.TOGETHER_API_KEY,
                 };
 
-                self.SERPER_API_KEY = apiKeys.SERPER_API_KEY;
-                self.JINA_API_KEY = apiKeys.JINA_API_KEY;
                 self.NEXT_PUBLIC_APP_URL = apiKeys.NEXT_PUBLIC_APP_URL;
             }
 
@@ -82,9 +79,8 @@ ctx.addEventListener('message', async (event: MessageEvent) => {
                 });
             });
 
-            // Start the workflow with the appropriate task
-            const startTask = mode === ChatMode.Deep ? 'router' : 'router';
-            const result = await activeWorkflow.start(startTask, {
+            // Start the workflow
+            const result = await activeWorkflow.start('router', {
                 question,
             });
 

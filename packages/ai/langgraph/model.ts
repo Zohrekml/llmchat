@@ -10,7 +10,7 @@ const DEFAULT_MODEL = 'gpt-4o-mini';
 export const getCareerAdvisorModel = () => {
     const apiKey = process.env.OPENAI_API_KEY;
     const baseURL = process.env.OPENAI_BASE_URL || undefined;
-    const model = process.env.OPENAI_MODEL || DEFAULT_MODEL;
+    const model = getCareerAdvisorModelName();
 
     if (!apiKey) {
         throw new Error('OPENAI_API_KEY is not set');
@@ -23,4 +23,12 @@ export const getCareerAdvisorModel = () => {
         streaming: true,
         configuration: baseURL ? { baseURL } : undefined,
     });
+};
+
+/**
+ * Returns the configured model name (OPENAI_MODEL env var, falling back to the default).
+ * Used to surface the active model to the client without hardcoding it in the UI.
+ */
+export const getCareerAdvisorModelName = () => {
+    return process.env.OPENAI_MODEL || DEFAULT_MODEL;
 };

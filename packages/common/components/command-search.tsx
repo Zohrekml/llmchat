@@ -1,6 +1,6 @@
 'use client';
 import { useRootContext } from '@repo/common/context';
-import { useAppStore, useChatStore } from '@repo/common/store';
+import { useChatStore } from '@repo/common/store';
 import {
     cn,
     CommandDialog,
@@ -11,13 +11,7 @@ import {
     CommandList,
     Kbd,
 } from '@repo/ui';
-import {
-    IconCommand,
-    IconKey,
-    IconMessageCircleFilled,
-    IconPlus,
-    IconTrash,
-} from '@tabler/icons-react';
+import { IconCommand, IconMessageCircleFilled, IconPlus, IconTrash } from '@tabler/icons-react';
 import moment from 'moment';
 import { useTheme } from 'next-themes';
 import { useParams, useRouter } from 'next/navigation';
@@ -33,8 +27,6 @@ export const CommandSearch = () => {
     const router = useRouter();
     const { theme, setTheme } = useTheme();
     const clearThreads = useChatStore(state => state.clearAllThreads);
-    const setIsSettingsOpen = useAppStore(state => state.setIsSettingsOpen);
-    const setSettingTab = useAppStore(state => state.setSettingTab);
     const groupedThreads: Record<string, typeof threads> = {
         today: [],
         yesterday: [],
@@ -108,15 +100,6 @@ export const CommandSearch = () => {
                     router.push('/chat');
                     onClose();
                 }
-            },
-        },
-        {
-            name: 'استفاده از کلید API شخصی',
-            icon: IconKey,
-            action: () => {
-                setIsSettingsOpen(true);
-                setSettingTab('api-keys');
-                onClose();
             },
         },
         {

@@ -5,7 +5,6 @@ import { useRootContext } from '@repo/common/context';
 import { useAppStore, useChatStore } from '@repo/common/store';
 import { Thread } from '@repo/shared/types';
 import {
-    Badge,
     Button,
     cn,
     DropdownMenu,
@@ -17,7 +16,6 @@ import {
 import {
     IconArrowBarLeft,
     IconArrowBarRight,
-    IconCommand,
     IconLogout,
     IconPinned,
     IconPlus,
@@ -141,7 +139,7 @@ export const Sidebar = () => {
                         >
                             <Logo className="text-brand size-5" />
                             {isSidebarOpen && (
-                                <p className="font-clash text-foreground text-lg font-bold tracking-wide">
+                                <p className="font-vazirmatn text-foreground text-lg font-bold tracking-wide">
                                     هم‌مسیر
                                 </p>
                             )}
@@ -212,23 +210,6 @@ export const Sidebar = () => {
                     >
                         <IconSearch size={14} strokeWidth={2} className={cn(isSidebarOpen)} />
                         {isSidebarOpen && 'جستجو'}
-                        {isSidebarOpen && <div className="flex-1" />}
-                        {isSidebarOpen && (
-                            <div className="flex flex-row items-center gap-1">
-                                <Badge
-                                    variant="secondary"
-                                    className="bg-muted-foreground/10 text-muted-foreground flex size-5 items-center justify-center rounded-md p-0"
-                                >
-                                    <IconCommand size={12} strokeWidth={2} className="shrink-0" />
-                                </Badge>
-                                <Badge
-                                    variant="secondary"
-                                    className="bg-muted-foreground/10 text-muted-foreground flex size-5 items-center justify-center rounded-md p-0"
-                                >
-                                    K
-                                </Badge>
-                            </div>
-                        )}
                     </Button>
                 </Flex>
                 <Flex

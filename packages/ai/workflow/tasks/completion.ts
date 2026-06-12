@@ -7,14 +7,13 @@ const MAX_ALLOWED_CUSTOM_INSTRUCTIONS_LENGTH = 6000;
 
 export const completionTask = createTask<WorkflowEventSchema, WorkflowContextSchema>({
     name: 'completion',
-    execute: async ({ events, context, signal, redirectTo }) => {
+    execute: async ({ events, context, signal }) => {
         if (!context) {
             throw new Error('Context is required but was not provided');
         }
 
         const customInstructions = context?.get('customInstructions');
         const mode = context.get('mode');
-        const webSearch = context.get('webSearch') || false;
 
         let messages =
             context
@@ -38,11 +37,6 @@ export const completionTask = createTask<WorkflowEventSchema, WorkflowContextSch
                 },
                 ...messages,
             ];
-        }
-
-        if (webSearch) {
-            redirectTo('quickSearch');
-            return;
         }
 
         const model = getModelFromChatMode(mode);

@@ -10,7 +10,6 @@ export const completionRequestSchema = z.object({
     mode: z.nativeEnum(ChatMode),
     maxIterations: z.number().optional(),
     mcpConfig: z.record(z.string(), z.string()).optional(),
-    webSearch: z.boolean().optional(),
     showSuggestions: z.boolean().optional(),
     customInstructions: z.string().optional(),
 });

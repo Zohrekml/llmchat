@@ -8,19 +8,7 @@ import { ChatMode } from '@repo/shared/config';
 import { Geo } from '@vercel/functions';
 import { CoreMessage } from 'ai';
 import { Langfuse } from 'langfuse';
-import {
-    analysisTask,
-    completionTask,
-    modeRoutingTask,
-    plannerTask,
-    proSearchTask,
-    quickSearchTask,
-    refineQueryTask,
-    reflectorTask,
-    suggestionsTask,
-    webSearchTask,
-    writerTask,
-} from './tasks';
+import { completionTask, modeRoutingTask, suggestionsTask } from './tasks';
 
 type Status = 'PENDING' | 'COMPLETED' | 'ERROR' | 'HUMAN_REVIEW';
 
@@ -89,7 +77,6 @@ export type WorkflowContextSchema = {
             link: string;
         }[];
     }[];
-    webSearch: boolean;
     queries: string[];
     summaries: string[];
     gl?: Geo;
@@ -115,7 +102,6 @@ export const runWorkflow = ({
     messages,
     config = {},
     signal,
-    webSearch = false,
     showSuggestions = false,
     onFinish,
     customInstructions,
@@ -129,7 +115,6 @@ export const runWorkflow = ({
     messages: CoreMessage[];
     config?: WorkflowConfig;
     signal?: AbortSignal;
-    webSearch?: boolean;
     showSuggestions?: boolean;
     onFinish?: (data: any) => void;
     gl?: Geo;
@@ -171,7 +156,6 @@ export const runWorkflow = ({
         mcpConfig,
         question,
         mode,
-        webSearch,
         search_queries: [],
         messages: messages as any,
         goals: [],
@@ -198,19 +182,7 @@ export const runWorkflow = ({
         signal,
     });
 
-    builder.addTasks([
-        plannerTask,
-        webSearchTask,
-        reflectorTask,
-        analysisTask,
-        writerTask,
-        refineQueryTask,
-        modeRoutingTask,
-        completionTask,
-        suggestionsTask,
-        quickSearchTask,
-        proSearchTask,
-    ]);
+    builder.addTasks([modeRoutingTask, completionTask, suggestionsTask]);
 
     return builder.build();
 };

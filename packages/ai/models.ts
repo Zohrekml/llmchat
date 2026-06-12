@@ -167,8 +167,6 @@ export const getChatModeMaxTokens = (mode: ChatMode) => {
             return 100000;
         case ChatMode.GPT_4o_Mini:
             return 100000;
-        case ChatMode.Deep:
-            return 100000;
         default:
             return 100000;
     }

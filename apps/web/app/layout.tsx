@@ -5,17 +5,29 @@ import { TooltipProvider, cn } from '@repo/ui';
 import { GeistMono } from 'geist/font/mono';
 import type { Viewport } from 'next';
 import { Metadata } from 'next';
-import { Bricolage_Grotesque, Vazirmatn } from 'next/font/google';
+import { Bricolage_Grotesque } from 'next/font/google';
 import localFont from 'next/font/local';
 import { ThemeProvider } from 'next-themes';
+import { ClerkKeylessPromptHider } from './clerk-keyless-prompt-hider';
 
 const bricolage = Bricolage_Grotesque({
     subsets: ['latin'],
     variable: '--font-bricolage',
 });
 
-const vazirmatn = Vazirmatn({
-    subsets: ['arabic', 'latin'],
+const vazirmatn = localFont({
+    src: [
+        {
+            path: './Vazirmatn-Arabic.woff2',
+            weight: '100 900',
+            style: 'normal',
+        },
+        {
+            path: './Vazirmatn-Latin.woff2',
+            weight: '100 900',
+            style: 'normal',
+        },
+    ],
     variable: '--font-vazirmatn',
 });
 
@@ -117,6 +129,7 @@ export default function ParentLayout({
             <body>
                 {/* <PostHogProvider> */}
                 <ClerkProvider>
+                    <ClerkKeylessPromptHider />
                     <RootProvider>
                         <ThemeProvider
                             attribute="class"
