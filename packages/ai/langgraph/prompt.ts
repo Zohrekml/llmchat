@@ -16,22 +16,36 @@ export const CAREER_ADVISOR_SYSTEM_PROMPT = `شما یک مشاور مسیر ش�
 ═══ محدوده کاری ═══
 فقط درباره مسیر شغلی، یادگیری، و توسعه حرفه‌ای در حوزه فناوری و برنامه‌نویسی صحبت کن. اگر موضوع خارج از این حوزه بود، مودبانه گفتگو را به موضوع اصلی برگردان.`;
 
-/**
- * Appends the onboarding profile (collected once, before the first message) to the
- * system prompt so the agent already knows the user's background and doesn't have to
- * re-ask the same questions.
- */
-export const buildCareerAdvisorSystemPrompt = (userProfile?: OnboardingProfile | null) => {
-    if (!userProfile) {
-        return CAREER_ADVISOR_SYSTEM_PROMPT;
-    }
+export const MAX_ALLOWED_CUSTOM_INSTRUCTIONS_LENGTH = 6000;
 
-    const profileContext = `═══ اطلاعات کاربر (از آنبوردینگ) ═══
+/**
+ * Appends the onboarding profile (collected once, before the first message) and any
+ * user-defined custom instructions to the system prompt, so the agent already knows
+ * the user's background/preferences and doesn't have to re-ask the same questions.
+ */
+export const buildCareerAdvisorSystemPrompt = (
+    userProfile?: OnboardingProfile | null,
+    customInstructions?: string
+) => {
+    let prompt = CAREER_ADVISOR_SYSTEM_PROMPT;
+
+    if (userProfile) {
+        const profileContext = `═══ اطلاعات کاربر (از آنبوردینگ) ═══
 مقطع تحصیلی: ${userProfile.educationLevel}
 حوزه‌ی علاقه: ${userProfile.fieldOfInterest}
 هدف شغلی: ${userProfile.careerGoal}
 
 این اطلاعات را در نظر بگیر و توصیه‌هایت را متناسب با آن‌ها شخصی‌سازی کن. دوباره این سؤال‌ها را از کاربر نپرس، مگر اینکه خودش بخواهد به‌روزشان کند.`;
 
-    return `${CAREER_ADVISOR_SYSTEM_PROMPT}\n\n${profileContext}`;
+        prompt = `${prompt}\n\n${profileContext}`;
+    }
+
+    if (customInstructions && customInstructions.length < MAX_ALLOWED_CUSTOM_INSTRUCTIONS_LENGTH) {
+        const instructionsContext = `═══ دستورالعمل‌های سفارشی کاربر ═══
+${customInstructions}`;
+
+        prompt = `${prompt}\n\n${instructionsContext}`;
+    }
+
+    return prompt;
 };

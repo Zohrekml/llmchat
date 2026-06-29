@@ -10,10 +10,11 @@ import { buildCareerAdvisorSystemPrompt } from './prompt';
 // based on whether the model response contains tool calls (instead of always going to END).
 export const buildCareerAdvisorGraph = (
     checkpointer?: BaseCheckpointSaver,
-    userProfile?: OnboardingProfile | null
+    userProfile?: OnboardingProfile | null,
+    customInstructions?: string
 ) => {
     const model = getCareerAdvisorModel();
-    const systemPrompt = buildCareerAdvisorSystemPrompt(userProfile);
+    const systemPrompt = buildCareerAdvisorSystemPrompt(userProfile, customInstructions);
 
     const callModel = async (state: typeof MessagesAnnotation.State) => {
         const response = await model.invoke([new SystemMessage(systemPrompt), ...state.messages]);

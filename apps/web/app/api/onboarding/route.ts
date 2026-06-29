@@ -1,7 +1,7 @@
 import { auth } from '@clerk/nextjs/server';
 import { onboardingKvKey, onboardingProfileSchema } from '@repo/shared/onboarding';
-import { kv } from '@vercel/kv';
 import { NextRequest } from 'next/server';
+import { kvStore } from '../../../lib/kv-store';
 import { getIp } from '../completion/utils';
 
 async function resolveIdentifier(request: NextRequest) {
@@ -19,7 +19,7 @@ export async function GET(request: NextRequest) {
     }
 
     try {
-        const profile = await kv.get(onboardingKvKey(identifier));
+        const profile = await kvStore.get(onboardingKvKey(identifier));
         return Response.json({ completed: !!profile, profile: profile ?? null });
     } catch (error) {
         console.error('Failed to read onboarding profile:', error);
@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
     }
 
     try {
-        await kv.set(onboardingKvKey(identifier), validatedBody.data);
+        await kvStore.set(onboardingKvKey(identifier), validatedBody.data);
         return Response.json({ success: true, profile: validatedBody.data });
     } catch (error) {
         console.error('Failed to save onboarding profile:', error);

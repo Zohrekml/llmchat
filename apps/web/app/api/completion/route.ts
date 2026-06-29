@@ -1,8 +1,8 @@
 import { auth } from '@clerk/nextjs/server';
 import { CHAT_MODE_CREDIT_COSTS, ChatModeConfig } from '@repo/shared/config';
 import { onboardingKvKey, OnboardingProfile } from '@repo/shared/onboarding';
-import { kv } from '@vercel/kv';
 import { NextRequest } from 'next/server';
+import { kvStore } from '../../../lib/kv-store';
 import {
     DAILY_CREDITS_AUTH,
     DAILY_CREDITS_IP,
@@ -87,7 +87,7 @@ export async function POST(request: NextRequest) {
 
         let userProfile: OnboardingProfile | null = null;
         try {
-            userProfile = (await kv.get(onboardingKvKey(userId ?? ip))) as OnboardingProfile | null;
+            userProfile = await kvStore.get<OnboardingProfile>(onboardingKvKey(userId ?? ip));
         } catch (error) {
             console.error('Failed to read onboarding profile:', error);
         }

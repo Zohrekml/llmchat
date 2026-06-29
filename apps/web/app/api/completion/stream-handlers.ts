@@ -68,6 +68,7 @@ export async function executeStream({
             messages: data.messages,
             threadId: data.threadId,
             userProfile,
+            customInstructions: data.customInstructions,
             signal,
             onUpdate: update => {
                 sendMessage(controller, encoder, {

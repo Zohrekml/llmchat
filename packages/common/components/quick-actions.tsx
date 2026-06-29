@@ -12,12 +12,12 @@ export type TQuickAction = {
 export const quickActions: TQuickAction[] = [
     {
         label: 'بررسی رزومه',
-        message: 'میخوام رزومه‌مو بررسی کنی و بهم بازخورد بدی',
+        message: 'میخوام رزومه منو بررسی کنی و بهم فیدبک بدی',
         icon: FileSearch,
     },
     {
         label: 'آمادگی مصاحبه',
-        message: 'میخوام برای مصاحبه‌ی فنی آماده بشم',
+        message: 'میخوام برای مصاحبه‌ آماده بشم',
         icon: Mic,
     },
     {
@@ -41,9 +41,11 @@ export const QuickActions = ({ sendMessage }: { sendMessage: () => void }) => {
     const editor: Editor | undefined = useChatStore(state => state.editor);
 
     const handleActionClick = (message: string) => {
+        console.log('quick action clicked', { editor, message });
         if (!editor) return;
         editor.commands.clearContent();
         editor.commands.insertContent(message);
+        console.log('editor text after insert', editor.getText());
         sendMessage();
     };
 
@@ -59,7 +61,7 @@ export const QuickActions = ({ sendMessage }: { sendMessage: () => void }) => {
                     size="sm"
                     onClick={() => handleActionClick(action.message)}
                 >
-                    <action.icon size={16} className="text-muted-foreground/50" />
+                    <action.icon size={16} className="text-muted-foreground" />
                     {action.label}
                 </Button>
             ))}

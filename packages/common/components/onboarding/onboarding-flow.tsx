@@ -20,7 +20,7 @@ type OnboardingStep = {
 const ONBOARDING_STEPS: OnboardingStep[] = [
     {
         key: 'educationLevel',
-        question: 'مقطع تحصیلی فعلیت چیه؟',
+        question: 'سطح فعلیت چیه؟',
         options: ONBOARDING_EDUCATION_OPTIONS,
     },
     {
@@ -30,7 +30,7 @@ const ONBOARDING_STEPS: OnboardingStep[] = [
     },
     {
         key: 'careerGoal',
-        question: 'هدفت از این گفتگو چیه؟',
+        question: 'هدفت از این چت چیه؟',
         options: ONBOARDING_GOAL_OPTIONS,
     },
 ];
@@ -70,10 +70,10 @@ export const OnboardingFlow = ({
                     <div className="flex flex-col items-center gap-2 text-center">
                         <Logo className="text-brand size-6" />
                         <h2 className="font-vazirmatn text-lg font-semibold">
-                            بیا یه‌کم بیشتر آشنا بشیم
+                            بیا یکم بیشتر آشنا بشیم
                         </h2>
                         <p className="text-muted-foreground text-sm">
-                            با چند سؤال کوتاه، راهنمایی‌ها رو دقیق‌تر و شخصی‌تر برات انتخاب می‌کنم.
+                         با چند سؤال کوتاه، دقیق‌تر و شخصی‌تر راهنماییت می‌کنم.
                         </p>
                     </div>
 

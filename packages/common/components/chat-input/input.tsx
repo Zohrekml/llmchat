@@ -238,7 +238,7 @@ export const ChatInput = ({
                                 کمک می‌کنم رزومه بسازی، برای مصاحبه آماده بشی و مسیر شغلیت رو پیدا
                                 کنی.
                             </p>
-                            <p className="text-muted-foreground/70 text-center text-xs">
+                            <p className="text-muted-foreground text-center text-xs">
                                 راهنمایی بر اساس علاقه، بازار کار و نقاط قوت تو
                             </p>
                         </motion.div>
@@ -317,7 +317,7 @@ const AnimatedTitles = ({ titles = [] }: AnimatedTitlesProps) => {
                         duration: 0.8,
                         ease: 'easeInOut',
                     }}
-                    className="from-muted-foreground/50 via-muted-foreground/40 to-muted-foreground/20 bg-gradient-to-r bg-clip-text text-center text-[32px] font-semibold tracking-tight text-transparent"
+                    className="from-foreground via-foreground/80 to-muted-foreground bg-gradient-to-r bg-clip-text text-center text-[32px] font-semibold tracking-tight text-transparent"
                 >
                     {greeting}
                 </motion.h1>

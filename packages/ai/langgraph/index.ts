@@ -38,17 +38,19 @@ export const runCareerAdvisorAgent = async ({
     messages,
     threadId,
     userProfile,
+    customInstructions,
     signal,
     onUpdate,
 }: {
     messages: CoreMessage[];
     threadId: string;
     userProfile?: OnboardingProfile | null;
+    customInstructions?: string;
     signal?: AbortSignal;
     onUpdate: (update: CareerAdvisorUpdate) => void;
 }): Promise<string> => {
     const checkpointer = await getCheckpointer();
-    const graph = buildCareerAdvisorGraph(checkpointer, userProfile);
+    const graph = buildCareerAdvisorGraph(checkpointer, userProfile, customInstructions);
     const lcMessages = toLangChainMessages(messages);
     const latestMessage = lcMessages.at(-1);
 
